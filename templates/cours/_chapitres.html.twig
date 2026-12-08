@@ -174,6 +174,8 @@
         <div><dt id="g-courbe">Courbe elliptique</dt><dd>Famille de calculs mathématiques utilisée par la cryptographie actuelle (X25519). Cassée par un ordinateur quantique.</dd></div>
         <div><dt id="g-csp">CSP</dt><dd><i>Content-Security-Policy</i> : la règle qu'un site envoie au navigateur pour dire quels scripts ont le droit de s'exécuter dans sa page. Stricte, elle bloque un script injecté ; absente, elle laisse tout passer.</dd></div>
         <div><dt id="g-dane">DANE</dt><dd>Empreinte du certificat d'un serveur de courrier, publiée dans un DNS signé (DNSSEC) : l'expéditeur la vérifie et refuse d'envoyer si elle ne correspond pas.</dd></div>
+        <div><dt id="g-dkim">DKIM</dt><dd>La signature que le serveur qui envoie appose sur chaque courriel. La clé publique est dans le DNS du domaine : le destinataire vérifie que le message vient bien de chez lui et n'a pas été modifié en route.</dd></div>
+        <div><dt id="g-dmarc">DMARC</dt><dd>La consigne qu'un domaine publie pour un courriel qui se réclame de lui sans passer SPF ni DKIM : le laisser passer (<i>none</i>), le mettre en indésirables (<i>quarantine</i>) ou le refuser (<i>reject</i>). Un domaine qui en publie deux n'en a aucune : le destinataire les ignore toutes.</dd></div>
         <div><dt id="g-dns">DNS</dt><dd>L'annuaire d'Internet : il traduit un nom (exemple.fr) en adresse de serveur, et publie d'autres informations sur le domaine. <b>DNSSEC</b> le signe, pour qu'on ne puisse pas falsifier ses réponses.</dd></div>
         <div><dt id="g-echange">Échange de clés</dt><dd>Moment de la poignée de main où les deux côtés fabriquent un secret commun sans jamais l'envoyer.</dd></div>
         <div><dt id="g-hachage">Empreinte</dt><dd>Le résultat d'une <i>fonction de hachage</i> comme SHA-256 : une courte suite de caractères calculée à partir d'un fichier, comme une empreinte digitale. Le même fichier donne toujours la même empreinte ; un seul caractère changé en donne une complètement différente, et on ne peut pas revenir de l'empreinte au fichier. Un ordinateur quantique l'affaiblit, sans la casser.</dd></div>
@@ -196,9 +198,11 @@
         <div><dt id="g-secnumcloud">SecNumCloud</dt><dd>Qualification de l'ANSSI pour les prestataires de cloud : elle exige notamment qu'ils échappent aux lois extra-européennes. Elle ne se voit pas de l'extérieur.</dd></div>
         <div><dt id="g-signature">Signature électronique</dt><dd>Un calcul fait avec une clé secrète sur l'empreinte d'un document. Avec la clé publique correspondante, n'importe qui vérifie deux choses : qui a signé, et que le document n'a pas changé d'un caractère depuis. Elle ne dit pas <i>quand</i> : c'est le rôle de l'horodatage.</dd></div>
         <div><dt id="g-souveraine">Souveraine</dt><dd>Dans nos relevés : une porte tenue par une entreprise dont la maison mère est française, sur un réseau annoncé en France. Une lecture de la façade, pas un audit juridique.</dd></div>
+        <div><dt id="g-spf">SPF</dt><dd>La liste, publiée dans le DNS, des serveurs autorisés à envoyer du courrier au nom d'un domaine.</dd></div>
         <div><dt id="g-starttls">STARTTLS</dt><dd>Le passage au chiffrement entre deux serveurs de courrier, proposé mais pas exigé par défaut.</dd></div>
         <div><dt id="g-demande">Sur demande</dt><dd>Dans nos relevés : une porte qui accepte l'hybride si on le lui propose seul, mais choisit la recette classique face à un navigateur qui propose les deux.</dd></div>
         <div><dt id="g-tls">TLS</dt><dd>Le protocole qui chiffre les connexions sur Internet. Sa version 1.3 est la seule à porter l'hybride.</dd></div>
+        <div><dt id="g-tls-rpt">TLS-RPT</dt><dd>L'adresse, publiée dans le DNS, où un serveur envoie un rapport quand il n'a pas réussi à livrer un courriel chiffré. Avec MTA-STS en mode « testing », c'est ainsi qu'on apprend ce qui aurait été refusé.</dd></div>
         <div><dt id="g-x25519">X25519</dt><dd>La recette classique d'échange de clés la plus répandue.</dd></div>
         <div><dt id="g-x25519mlkem768">X25519MLKEM768</dt><dd>L'hybride : X25519 et ML-KEM-768 ensemble.</dd></div>
     </dl>
