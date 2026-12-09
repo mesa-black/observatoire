@@ -406,7 +406,7 @@
         wrong.push(...[
             st !== 'cachetee' ? `notre MTA-STS n'impose encore rien : un expéditeur peut toujours nous livrer en clair, nous le saurons seulement par ses rapports` : '',
             sm.dmarc !== 'reject' ? `notre DMARC met un faux courriel à notre nom en indésirables, il ne le rejette pas encore` : '',
-            prov[1] && prov[1] !== 'FR' ? `notre courrier est hébergé par une entreprise ${prov[1] === 'US' ? 'américaine, soumise au CLOUD Act' : 'étrangère'}, comme celui de la plupart des organisations de ce relevé` : '',
+            prov[1] && prov[1] !== 'FR' ? `notre courrier est hébergé par une entreprise ${prov[1] === 'US' ? 'américaine, soumise au CLOUD Act et au FISA' : 'étrangère'}, comme celui de la plupart des organisations de ce relevé` : '',
         ].filter(Boolean));
     }
     if (wrong.length) $('nous').append(' ', h('b', null, 'Ce qui ne va pas chez nous : '), wrong.join(' ; '), '.');
