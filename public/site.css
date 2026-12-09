@@ -109,12 +109,14 @@
 }
 
 /* Justified, with French hyphenation (the page says lang="fr"), from a
-   tablet's width up: the course's running text and chapô, and the small pages'
-   paragraphs (privacy, the newsletter's confirmations). Phones,
-   encarts, lists and tables stay aligned left: in narrow columns justified
-   text opens gaps. On trial on /comprendre. */
+   tablet's width up: every paragraph, list item and definition, on the relevé
+   as on the course and the small pages. :where() weighs nothing, so any rule
+   that aligns a text on purpose still wins; what is centred by its container
+   (the sign, the stamp, the cards) is given back to it below. Phones and
+   tables stay aligned left: in narrow columns justified text opens gaps. */
 @media (min-width: 48rem) {
-    .chapitre-texte p, .chapo-cours, .court p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+    :where(p, li, dd) { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+    :where(.enseigne, .tampon, .anneau-carte, .lettre-env, .seul, .oeufs-qday-rang) :where(p, li, dd) { text-align: inherit; }
 }
 
 /* « Envoyer sur Threema » and « S'inscrire », outlined and light like
