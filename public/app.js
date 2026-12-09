@@ -1244,7 +1244,9 @@
                                row('Échanges classiques', chips(CLASSIC.map(g => [g, g]), e.groups || []))]
                             : row('Échanges', 'non testés groupe par groupe : sans TLS 1.3, pas d\'hybride possible'),
                         row('Chiffrement', e.cipher || '—', true),
-                        c && row('Certificat', `${c.kind} · ${c.issuer} · jusqu'au ${dateShort.format(new Date(c.until))}${c.left >= 0 ? ` (${c.left} j)` : ''}`),
+                        // Stellar draws the key the site presents today, which may have changed since the run.
+                        c && row('Certificat', [`${c.kind} · ${c.issuer} · jusqu'au ${dateShort.format(new Date(c.until))}${c.left >= 0 ? ` (${c.left} j)` : ''} · `,
+                            h('a', { href: `https://stellar.mesa.black/?host=${encodeURIComponent(e.host)}&lang=fr`, rel: 'noopener' }, 'sa clé aujourd\'hui, en constellation')]),
                         op && row('Réseau', `${e.net.ip} · AS${op.asn} ${op.name}${op.cc ? ` (${op.cc})` : ''}`),
                         row('Porte', [CDN[e.front] ? `${CDN[e.front]}, CDN` : 'pas de CDN signalé', e.server ? ` · « ${e.server} »` : '']),
                         (e.ai || []).length && e.g !== 'ia' && row('Fournisseurs d\'IA', e.ai.map(k => `${PROVIDERS[k].label}${providerSealed(k) ? '' : ' (classique)'}`).join(', ')),
