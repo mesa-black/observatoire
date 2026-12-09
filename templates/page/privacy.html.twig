@@ -1,22 +1,40 @@
 {% extends 'layout.html.twig' %}
-{% block title %}Confidentialité{% endblock %}
+{% block title %}Mentions légales et confidentialité{% endblock %}
 {# As wide as /comprendre: each part its text and, beside it, a kraft encart
-   with what to remember. The wording itself is unchanged. #}
+   with what to remember. The publisher, the host and the list of who receives
+   what are the same text on mesa.black, stellar.mesa.black and in Sablier's
+   docs: a change here is a change there. #}
 {% block main_class %}cours sans-numero{% endblock %}
 {% block body %}
-    <h1>Confidentialité</h1>
+    <h1>Mentions légales et confidentialité</h1>
+
+    <section class="chapitre" id="editeur" aria-labelledby="editeur-titre">
+        <div class="chapitre-texte">
+            <h2 id="editeur-titre">Éditeur et hébergeur</h2>
+            <p><b>Éditeur</b> : BLACKMESA, société par actions simplifiée au capital de 1 €, immatriculée au Registre national des entreprises sous le numéro SIREN 982 207 466, dont le siège est au 9 rue des Colonnes, 75002 Paris. TVA intracommunautaire : FR60 982 207 466. Directeur de la publication : Jérôme Nadaud, président.</p>
+            <p><b>Hébergeur</b> : OVH SAS (OVHcloud), 2 rue Kellermann, 59100 Roubaix, France. SIREN 424 761 419. Le serveur est en France.</p>
+            <p><b>Code source</b> : public sur <a href="https://github.com/mesa-black/observatoire" rel="noopener">GitHub</a>, sous licence MIT, comme les mesures de chaque relevé.</p>
+        </div>
+        <aside class="encart-cours">
+            <p class="sur">Qui publie</p>
+            <b class="gros">BlackMesa, <em>à Paris.</em></b>
+            <p>9 rue des Colonnes, 75002 Paris. Hébergé chez OVH, en France.</p>
+        </aside>
+    </section>
 
     <section class="chapitre" id="page" aria-labelledby="page-titre">
         <div class="chapitre-texte">
             <h2 id="page-titre">La page</h2>
-            <p>Consulter l'Observatoire ne dépose aucun cookie et ne déclenche aucune mesure d'audience. Polices et scripts sont servis depuis ce site. Le serveur ne tient pas de journal des visites.</p>
-        <p>Chaque page interroge aussi <code>handshake.mesa.black</code>, notre propre serveur, pour vous dire quel échange de clés votre navigateur vient de négocier. Il ne reçoit que la connexion elle-même, ne dépose rien et ne garde aucune trace : ni journal, ni adresse IP.</p>
-        <p>Une exception : le relevé n° 2 propose une musique, chargée depuis archive.org seulement si vous la lancez (premier clic sur la page). archive.org reçoit alors votre adresse IP, comme pour toute page qui en vient.</p>
+            <p>Consulter l'Observatoire ne dépose aucun cookie et ne déclenche aucune mesure d'audience. Polices et scripts sont servis depuis ce site.</p>
+            <p>Le point d'entrée du serveur écrit une ligne par requête : l'heure, l'adresse de la page demandée, la réponse et sa durée. Jamais votre adresse IP, ni rien qui vous identifie. Ces lignes servent à diagnostiquer une panne ; elles ne sont ni archivées ni envoyées ailleurs, et le serveur efface les plus anciennes au-delà de 50 Mo, soit quelques semaines au rythme actuel.</p>
+            <p>Chaque page interroge aussi <code>handshake.mesa.black</code>, notre propre serveur, pour vous dire quel échange de clés votre navigateur vient de négocier. Il ne dépose rien et ne garde rien de plus que la ligne ci-dessus.</p>
+            <p>Si vous remplissez le formulaire d'inscription, une empreinte de votre adresse IP est gardée une heure pour limiter les abus : un calcul avec une clé secrète, qu'on ne peut pas inverser pour retrouver l'adresse.</p>
+            <p>Une exception : le relevé n° 2 propose une musique, chargée depuis archive.org seulement si vous la lancez (premier clic sur la page). archive.org reçoit alors votre adresse IP, comme pour toute page qui en vient.</p>
         </div>
         <aside class="encart-cours">
             <p class="sur">En bref</p>
-            <b class="gros">Aucun cookie, <em>aucun journal.</em></b>
-            <p>Polices et scripts viennent d'ici. Seule exception : la musique du relevé 2, si vous la lancez.</p>
+            <b class="gros">Aucun cookie, <em>aucune IP.</em></b>
+            <p>Une ligne par page demandée, sans savoir qui l'a demandée. Seule chose venue d'ailleurs : la musique du relevé 2, si vous la lancez.</p>
         </aside>
     </section>
 
@@ -29,7 +47,7 @@
         <p><b>Finalité</b> : vous envoyer un message à chaque nouveau relevé. <b>Base légale</b> : votre consentement, recueilli en deux temps (le formulaire, puis le lien envoyé à l'adresse indiquée).</p>
         <p><b>Durée</b> : une demande non confirmée est effacée au bout de sept jours. Une adresse confirmée est conservée jusqu'à votre désinscription, qui l'efface immédiatement et entièrement.</p>
         <p><b>Destinataires</b> : les messages sont envoyés par Brevo (Sendinblue SAS, France), qui traite l'adresse pour notre compte, le temps de l'envoi.</p>
-        <p><b>Vos droits</b> : accès, rectification, effacement, retrait du consentement à tout moment, par le lien présent dans chaque message ou en écrivant à <a href="mailto:{{ admin_email }}">{{ admin_email }}</a>. Vous pouvez aussi saisir la CNIL.</p>
+        <p><b>Vos droits</b> : accès, rectification, effacement, retrait du consentement à tout moment, par le lien présent dans chaque message ou en écrivant à <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>. Vous pouvez aussi saisir la CNIL.</p>
         </div>
         <aside class="encart-cours">
             <p class="sur">Si vous vous inscrivez</p>
@@ -51,15 +69,37 @@
     </section>
     {% endif %}
 
+    <section class="chapitre" id="tiers" aria-labelledby="tiers-titre">
+        <div class="chapitre-texte">
+            <h2 id="tiers-titre">Qui reçoit quoi</h2>
+            <ul>
+                <li><b>OVH SAS</b> (France), l'hébergeur : les connexions au site, toujours. Et chaque nuit une sauvegarde de la base, adresses des abonnés comprises, chiffrée avant de quitter le serveur.</li>
+                <li><b>Gandi</b> (France), nos noms de domaine : les questions que votre résolveur pose sur nos noms, toujours.</li>
+                <li><b>Brevo</b>, Sendinblue SAS (France) : votre adresse électronique, si vous vous inscrivez à la lettre.</li>
+                <li><b>Apple iCloud</b> (États-Unis, donc soumis au <a href="{{ path('course') }}#g-cloud-act">CLOUD Act</a> et au <a href="{{ path('course') }}#g-fisa">FISA</a>) : les messages que vous nous écrivez, si vous nous écrivez.</li>
+                <li><b>GitHub</b> (États-Unis) : ce que vous y publiez, si vous y allez, pour lire le code ou signaler une faille.</li>
+                <li><b>Internet Archive</b> (États-Unis) : votre adresse IP, seulement si vous lancez la musique du relevé n° 2.</li>
+                <li><b>Certum</b> (Pologne), <b>GlobalSign</b> (Belgique) et <b>DigiCert</b> (États-Unis), autorités d'horodatage, et les <b>calendriers OpenTimestamps</b> : une empreinte SHA-256 de nos fichiers à chaque sceau, rien de vous.</li>
+            </ul>
+            <p>Aucun de ces tiers ne reçoit de cookie, d'identifiant ou de profil de vous : il n'y en a pas.</p>
+        </div>
+        <aside class="encart-cours">
+            <p class="sur">De vous</p>
+            <b class="gros">Rien, <em>sauf si vous agissez.</em></b>
+            <p>S'inscrire, écrire, lancer la musique : chaque fois, le tiers concerné est nommé ici.</p>
+        </aside>
+    </section>
+
     <section class="chapitre" id="responsable" aria-labelledby="responsable-titre">
         <div class="chapitre-texte">
             <h2 id="responsable-titre">Responsable</h2>
-            <p>Jérôme Nadaud, BlackMesa. Pour toute question : <a href="mailto:{{ admin_email }}">{{ admin_email }}</a>.</p>
+            <p>BLACKMESA, représentée par Jérôme Nadaud, président. Pour toute question : <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>, ou par courrier au 9 rue des Colonnes, 75002 Paris.</p>
+            <p>Pour signaler une faille : <a href="/.well-known/security.txt">security.txt</a>, au format de la RFC 9116.</p>
         </div>
         <aside class="encart-cours">
             <p class="sur">Responsable du traitement</p>
-            <b class="gros">Jérôme Nadaud</b>
-            <p>BlackMesa.</p>
+            <b class="gros">BlackMesa</b>
+            <p>Jérôme Nadaud, président.</p>
         </aside>
     </section>
 {% endblock %}

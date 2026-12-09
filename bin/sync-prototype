@@ -63,7 +63,7 @@ mkdir -p "$(dirname "$template")"
 {{ include('"'"'newsletter/_form.html.twig'"'"') }}\
 \
 <footer#' \
-        -e 's#^</footer>#    <p><a href="{{ path('"'"'privacy'"'"') }}">Confidentialité</a></p>\
+        -e 's#^</footer>#    <p><a href="{{ path('"'"'privacy'"'"') }}">Mentions légales et confidentialité</a></p>\
 </footer>#' \
         "$site/index.html"
 } > "$template"

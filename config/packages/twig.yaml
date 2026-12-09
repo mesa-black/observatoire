@@ -6,6 +6,9 @@ twig:
         format: 'd/m/Y H:i'
     globals:
         admin_email: '%env(ADMIN_EMAIL)%'
+        # The address the public pages give, the same on every BlackMesa site.
+        # Not ADMIN_EMAIL, which receives the administration's login codes.
+        contact_email: 'hello@mesa.black'
         newsletter_enabled: '%env(bool:NEWSLETTER_ENABLED)%'
         site_url: '%env(SITE_URL)%'
 
