@@ -1,0 +1,72 @@
+{"mx":"accor.in.tmes.trendmicro.eu","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:37:31Z"}
+{"mx":"aspmx.l.google.com","reachable":true,"hybrid":true,"default":"X25519MLKEM768","protocol":"TLSv1.3","at":"2026-12-08T22:37:31Z"}
+{"mx":"assurancemaladiefr.mail.protection.outlook.com","reachable":true,"hybrid":false,"default":"ECDH secp384r1","protocol":"TLSv1.3","at":"2026-12-08T22:37:32Z"}
+{"mx":"bouygues-com.mail.protection.outlook.com","reachable":true,"hybrid":false,"default":"ECDH secp384r1","protocol":"TLSv1.3","at":"2026-12-08T22:37:32Z"}
+{"mx":"chulyon-fr0i.mail.protection.outlook.com","reachable":true,"hybrid":false,"default":"ECDH secp384r1","protocol":"TLSv1.3","at":"2026-12-08T22:37:33Z"}
+{"mx":"de-smtp-inbound-1.mimecast.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:37:33Z"}
+{"mx":"essilorluxottica-com.mail.protection.outlook.com","reachable":true,"hybrid":false,"default":"ECDH secp384r1","protocol":"TLSv1.3","at":"2026-12-08T22:37:34Z"}
+{"mx":"eurofins-com.mail.protection.outlook.com","reachable":true,"hybrid":false,"default":"ECDH secp384r1","protocol":"TLSv1.3","at":"2026-12-08T22:37:34Z"}
+{"mx":"euronext-com.mail.protection.outlook.com","reachable":true,"hybrid":false,"default":"ECDH secp384r1","protocol":"TLSv1.3","at":"2026-12-08T22:37:35Z"}
+{"mx":"exotec-com.mail.protection.outlook.com","reachable":true,"hybrid":false,"default":"ECDH secp384r1","protocol":"TLSv1.3","at":"2026-12-08T22:37:35Z"}
+{"mx":"fwmail.chu-bordeaux.fr","reachable":true,"hybrid":false,"default":"ECDH prime256v1","protocol":"TLSv1.2","at":"2026-12-08T22:37:36Z"}
+{"mx":"legrandgroup-com.mail.protection.outlook.com","reachable":true,"hybrid":false,"default":"ECDH secp384r1","protocol":"TLSv1.3","at":"2026-12-08T22:37:36Z"}
+{"mx":"mail-01.franceconnect.gouv.fr","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:37:42Z"}
+{"mx":"mail-in.protection.bpce-it.fr","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:37:43Z"}
+{"mx":"mail-premium.cnil.fr","reachable":true,"hybrid":false,"default":"ECDH prime256v1","protocol":"TLSv1.2","at":"2026-12-08T22:37:44Z"}
+{"mx":"mail.dgfip.finances.gouv.fr","reachable":true,"hybrid":false,"default":"ECDH prime256v1","protocol":"TLSv1.3","at":"2026-12-08T22:37:44Z"}
+{"mx":"mail.iap.socgen.com","reachable":true,"hybrid":false,"default":"DH 2048 bits","protocol":"TLSv1.2","at":"2026-12-08T22:37:45Z"}
+{"mx":"mail0.elysee.fr","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:37:46Z"}
+{"mx":"mail001.boursorama.fr","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.2","at":"2026-12-08T22:37:47Z"}
+{"mx":"mail1.banque-france.fr","reachable":true,"hybrid":false,"default":"ECDH prime256v1","protocol":"TLSv1.2","at":"2026-12-08T22:37:48Z"}
+{"mx":"mailstream-eu1.mxrecord.io","reachable":true,"hybrid":true,"default":"X25519MLKEM768","protocol":"TLSv1.3","at":"2026-12-08T22:37:49Z"}
+{"mx":"mel1.cnaf.fr","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.2","at":"2026-12-08T22:37:49Z"}
+{"mx":"mercure.credit-agricole.fr","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:37:50Z"}
+{"mx":"mib.chu-toulouse.fr","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:37:51Z"}
+{"mx":"mx-front-zi-de.adc.education.fr","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:37:51Z"}
+{"mx":"mx01.m03.pfai.din.gouv.fr","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:37:52Z"}
+{"mx":"mx01.m24.pfai.din.gouv.fr","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.2","at":"2026-12-08T22:37:53Z"}
+{"mx":"mx01.thalesgroup.com","reachable":true,"hybrid":false,"default":"<NULL>","protocol":"","at":"2026-12-08T22:37:53Z"}
+{"mx":"mx07-002b3401.pphosted.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:37:54Z"}
+{"mx":"mx1.ants.gouv.fr","reachable":false,"hybrid":false,"default":"","protocol":"","at":"2026-12-08T22:38:18Z"}
+{"mx":"mx1.hc1506-8.eu.iphmx.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.2","at":"2026-12-08T22:38:19Z"}
+{"mx":"mx1.hc1819-26.eu.iphmx.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:38:19Z"}
+{"mx":"mx1.hc674-87.eu.iphmx.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:38:20Z"}
+{"mx":"mx1.mgn.net","reachable":false,"hybrid":false,"default":"","protocol":"","at":"2026-12-08T22:38:44Z"}
+{"mx":"mx1.myeers.net","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:38:44Z"}
+{"mx":"mx11.urssaf.fr","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.2","at":"2026-12-08T22:38:45Z"}
+{"mx":"mx5.arkea.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:38:51Z"}
+{"mx":"mxa-000f8e02.gslb.pphosted.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:38:51Z"}
+{"mx":"mxa-00168301.gslb.pphosted.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:38:52Z"}
+{"mx":"mxa-00181c02.gslb.pphosted.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:38:53Z"}
+{"mx":"mxa-0018c002.gslb.pphosted.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:38:53Z"}
+{"mx":"mxa-001c6c01.gslb.pphosted.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:38:54Z"}
+{"mx":"mxa-0024c501.gslb.pphosted.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:38:55Z"}
+{"mx":"mxa-00284a02.gslb.pphosted.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:38:55Z"}
+{"mx":"mxa-002c9e02.gslb.pphosted.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:38:56Z"}
+{"mx":"mxa-002fa101.gslb.pphosted.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:38:57Z"}
+{"mx":"mxa-00338701.gslb.pphosted.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:38:57Z"}
+{"mx":"mxa-0033df01.gslb.pphosted.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:38:58Z"}
+{"mx":"mxa-00365e01.gslb.pphosted.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:38:59Z"}
+{"mx":"mxa-0037c801.gslb.pphosted.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:38:59Z"}
+{"mx":"mxa-00752701.gslb.pphosted.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:39:00Z"}
+{"mx":"mxa-00810f01.gslb.pphosted.com","reachable":true,"hybrid":true,"default":"X25519MLKEM768","protocol":"TLSv1.3","at":"2026-12-08T22:39:01Z"}
+{"mx":"nwgroupe-com0e.mail.protection.outlook.com","reachable":true,"hybrid":false,"default":"ECDH secp384r1","protocol":"TLSv1.3","at":"2026-12-08T22:39:01Z"}
+{"mx":"pasqal-com.mail.protection.outlook.com","reachable":true,"hybrid":false,"default":"ECDH secp384r1","protocol":"TLSv1.3","at":"2026-12-08T22:39:02Z"}
+{"mx":"pernodricard-com01e.mail.protection.outlook.com","reachable":true,"hybrid":false,"default":"ECDH secp384r1","protocol":"TLSv1.3","at":"2026-12-08T22:39:05Z"}
+{"mx":"pro075001app410.social.gouv.fr","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:39:05Z"}
+{"mx":"publicisgroupe-com.mail.protection.outlook.com","reachable":true,"hybrid":false,"default":"ECDH secp384r1","protocol":"TLSv1.3","at":"2026-12-08T22:39:07Z"}
+{"mx":"relaismsg.finances.gouv.fr","reachable":true,"hybrid":true,"default":"X25519MLKEM768","protocol":"TLSv1.3","at":"2026-12-08T22:39:11Z"}
+{"mx":"relay1-c.dila.fr","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.2","at":"2026-12-08T22:39:12Z"}
+{"mx":"rpi0i692.laposte.fr","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.2","at":"2026-12-08T22:39:12Z"}
+{"mx":"smtp-in-internet-usr-m.gslb.srv.bnpparibas","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:39:13Z"}
+{"mx":"smtp-ina.orange.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:39:13Z"}
+{"mx":"smtp1-inki.e-i.net","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:39:19Z"}
+{"mx":"smtp1.diplomatie.gouv.fr","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:39:20Z"}
+{"mx":"smtps1.monespacesante.fr","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:39:21Z"}
+{"mx":"st-com.mail.protection.outlook.com","reachable":true,"hybrid":false,"default":"ECDH secp384r1","protocol":"TLSv1.3","at":"2026-12-08T22:39:21Z"}
+{"mx":"stellantis-com.mail.protection.outlook.com","reachable":true,"hybrid":false,"default":"ECDH secp384r1","protocol":"TLSv1.3","at":"2026-12-08T22:39:21Z"}
+{"mx":"tigre.interieur.gouv.fr","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:39:22Z"}
+{"mx":"totalenergies-com.mail.protection.outlook.com","reachable":true,"hybrid":false,"default":"ECDH secp384r1","protocol":"TLSv1.3","at":"2026-12-08T22:39:22Z"}
+{"mx":"vade-mx-fr01.hornetsecurity.com","reachable":true,"hybrid":false,"default":"X25519 253 bits","protocol":"TLSv1.3","at":"2026-12-08T22:39:23Z"}
+{"mx":"verkor-com.mail.protection.outlook.com","reachable":true,"hybrid":false,"default":"ECDH secp384r1","protocol":"TLSv1.3","at":"2026-12-08T22:39:23Z"}
+{"mx":"younited-com.mail.protection.outlook.com","reachable":true,"hybrid":false,"default":"ECDH secp384r1","protocol":"TLSv1.3","at":"2026-12-08T22:39:24Z"}

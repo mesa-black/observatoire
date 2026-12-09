@@ -51,6 +51,8 @@ final class DataBuilder
             }
         }
         $selfPages = $this->slurp($file('self.csp.jsonl'));
+        // Our own mail (mail.sh on mesa.black), relevé 3 on. Optional.
+        $selfMail = is_file($file('self.mail.jsonl')) ? $this->slurp($file('self.mail.jsonl'), completeOnly: true) : [];
         // Relevé 3 on: the exchangers' TLS (mail-starttls.sh, from the server), by MX name.
         // ($mailtls | map({(.mx): (. | del(.mx))}) | add // {}) as $tlsBy
         $tlsBy = [];
@@ -95,10 +97,11 @@ final class DataBuilder
             'date' => $releve->date,
             'meta' => $meta,
             // $self[0] + {cost: ($sc[0].cost // null), page: ($sp[0] | del(.host))}
+            //   + (if ($sm | length) > 0 then {mail: $sm[0].mail} else {} end)
             'self' => $this->merge($self[0] ?? new \stdClass(), (object) [
                 'cost' => $selfCosts[0]->cost ?? null,
                 'page' => isset($selfPages[0]) ? $this->without($selfPages[0], 'host') : null,
-            ]),
+            ], [] !== $selfMail ? (object) ['mail' => $selfMail[0]->mail ?? null] : new \stdClass()),
             'groups' => $groups,
         ];
     }

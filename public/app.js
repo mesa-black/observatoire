@@ -133,7 +133,7 @@
         microsoft: ['Microsoft 365', 'US'], google: ['Google Workspace', 'US'], proofpoint: ['Proofpoint', 'US'],
         mimecast: ['Mimecast', 'GB'], cisco: ['Cisco', 'US'], broadcom: ['Broadcom', 'US'], barracuda: ['Barracuda', 'US'],
         trendmicro: ['Trend Micro', 'JP'], vade: ['Vade', 'FR'], ovhcloud: ['OVHcloud', 'FR'], gandi: ['Gandi', 'FR'],
-        orange: ['Orange', 'FR'], proton: ['Proton', 'CH'], other: ['ses propres serveurs ou un autre', ''], none: ['aucun serveur de courrier', ''],
+        orange: ['Orange', 'FR'], proton: ['Proton', 'CH'], apple: ['Apple iCloud', 'US'], other: ['ses propres serveurs ou un autre', ''], none: ['aucun serveur de courrier', ''],
     };
     // Who holds the mail, by name when the exchanger says it (a known provider),
     // else by the network that announces its address. Country of the parent
@@ -250,14 +250,19 @@
             `Ce qui se passe ensuite, entre ces serveurs et les boîtes des salariés, ne se voit pas d'ici. Et une organisation peut écrire depuis d'autres serveurs que ceux qui reçoivent.`);
         const withMx = measured.filter(e => e.mail && e.mail.mx.length);
         const sealedMail = withMx.filter(e => postState(e) === 'cachetee');
-        const byProv = k => withMx.filter(e => e.mail.provider === k);
-        const us = withMx.filter(e => POST[e.mail.provider]?.[1] === 'US');
-        const top = Object.keys(POST).filter(k => byProv(k).length && POST[k][1]).sort((a, b) => byProv(b).length - byProv(a).length).slice(0, 5);
+        // Counted by who holds the exchanger (mailHolder), as the sovereignty
+        // block below does: by provider name alone, Thales (Cisco) and Mistral
+        // AI (Cloudflare) were missed, and Mimecast, British, was listed among
+        // the Americans.
+        const us = withMx.filter(e => mailHolder(e)?.cc === 'US');
+        const usBy = new Map();
+        for (const e of us) { const n = mailHolder(e).name; usBy.set(n, (usBy.get(n) || 0) + 1); }
+        const top = [...usBy].sort((a, b) => b[1] - a[1]).slice(0, 5);
         $('chapo').append(
             `Sur `, h('strong', null, `${withMx.length} organisations`), ` qui reçoivent du courrier, `,
             h('strong', null, sealedMail.length), ` imposent qu'il arrive chiffré : `, h('span', null, names(sealedMail)), `. `,
             `Pour les ${withMx.length - sealedMail.length} autres, le chiffrement entre serveurs n'est que proposé : quelqu'un placé sur le trajet peut obtenir que le message arrive en clair. Pas besoin d'ordinateur quantique, c'est possible aujourd'hui. `,
-            h('strong', null, `${us.length}`), ` confient leur courrier à une entreprise américaine : `, top.map(k => `${POST[k][0]} ${byProv(k).length}`).join(', '), '.',
+            h('strong', null, `${us.length}`), ` confient leur courrier à une entreprise américaine : `, top.map(([n, c]) => `${n} ${c}`).join(', '), usBy.size > top.length ? ', entre autres' : '', '.',
         );
         sources($('chapo'), `les enregistrements MX, `, h('code', null, '_mta-sts'), `, TLSA, DS, `, h('code', null, '_dmarc'), ` et SPF de chaque domaine, lus le ${dateFr} sur ses serveurs DNS faisant autorité ; la politique MTA-STS servie sur `, h('code', null, 'https://mta-sts.<domaine>/'), `. Pour vérifier : `, h('code', null, 'dig +short TXT _mta-sts.danone.com'), '.');
     } else if (M.focus === 'ia') {
@@ -387,7 +392,28 @@
         classicalGroups.length ? `un navigateur qui ne connaît pas ML-KEM obtient de nous un échange classique (${classicalGroups.join(', ')}), sans que rien ne le refuse${(s.protocols || []).includes('tls1_2') ? ` ; TLS 1.2, encore accepté, ne peut pas faire mieux` : ''}` : '',
         !s.hsts ? `pas de HSTS : un visiteur peut être ramené en HTTP` : !/preload/i.test(s.hsts) ? `notre HSTS n'est pas préchargé dans les navigateurs : la toute première visite peut encore être détournée en HTTP` : '',
     ].filter(Boolean);
+    // Relevé 3: our own mail, measured like everybody's (self.mail, from the
+    // 8 December measurement), with the same words as the plaques.
+    const sm = M.focus === 'courriel' ? s.mail : null;
+    if (sm && sm.mx.length) {
+        const st = postState({ mail: sm }), prov = POST[sm.provider] || POST.other;
+        $('nous').append(' ', h('b', null, 'Notre courrier : '),
+            `${st === 'cachetee' ? 'lettre cachetée' : st === 'entrouverte' ? 'enveloppe entrouverte' : 'carte postale'}. `,
+            // COUNTRY_MAIL is declared further down: not yet there when this runs.
+            `Il arrive chez ${prov[0]}${prov[1] === 'US' ? ' (États-Unis)' : prov[1] === 'FR' ? ' (France)' : ''}, `,
+            st === 'entrouverte' ? `avec une politique MTA-STS en mode testing` : st === 'cachetee' ? `avec une politique MTA-STS imposée` : `sans politique MTA-STS`,
+            `${sm.tlsrpt ? ', des rapports TLS-RPT' : ''}, DMARC ${sm.dmarc || 'absent'}${sm.dnssec ? ', une zone signée en DNSSEC' : ''}.`);
+        wrong.push(...[
+            st !== 'cachetee' ? `notre MTA-STS n'impose encore rien : un expéditeur peut toujours nous livrer en clair, nous le saurons seulement par ses rapports` : '',
+            sm.dmarc !== 'reject' ? `notre DMARC met un faux courriel à notre nom en indésirables, il ne le rejette pas encore` : '',
+            prov[1] && prov[1] !== 'FR' ? `notre courrier est hébergé par une entreprise ${prov[1] === 'US' ? 'américaine, soumise au CLOUD Act' : 'étrangère'}, comme celui de la plupart des organisations de ce relevé` : '',
+        ].filter(Boolean));
+    }
     if (wrong.length) $('nous').append(' ', h('b', null, 'Ce qui ne va pas chez nous : '), wrong.join(' ; '), '.');
+    // Our mail, before this measurement: said, since we measure others on it.
+    if (sm) $('nous').append(' ', h('b', null, 'Corrigé le 8 décembre 2026, avant cette mesure : '),
+        `notre domaine publiait deux politiques DMARC, ce qui revient à n'en publier aucune ; nous n'avions ni MTA-STS ni TLS-RPT. `,
+        `Le même jour, mesa.black a publié son `, h('code', null, 'security.txt'), ` et durci l'isolement de ses pages (COOP, CORP).`);
     // What was wrong on the day and has been fixed since: the line above stays
     // the measurement, this one says where it stands now.
     if (s.hsts && !/preload/i.test(s.hsts)) $('nous').append(' ', h('b', null, 'Corrigé le 16 octobre 2026 : '),

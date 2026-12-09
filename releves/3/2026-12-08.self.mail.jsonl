@@ -1,0 +1,1 @@
+{"host":"mesa.black","apex":"mesa.black","mail":{"mx":["mx01.mail.icloud.com","mx02.mail.icloud.com"],"provider":"apple","mtasts":"testing","tlsrpt":true,"dane":false,"tlsa":false,"dnssec":true,"dmarc":"quarantine","spf":"~all","starttls":null,"net":{"ip":"17.57.155.25","asn":"714","as":"APPLE-ENGINEERING - Apple Inc., US"}}}
