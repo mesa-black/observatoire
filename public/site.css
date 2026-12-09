@@ -170,3 +170,11 @@ a.serie-plaque:hover { background: var(--p-scelle); color: var(--sur-scelle); }
 .sceau p { margin: 0 0 .7rem; font-size: .9rem; color: var(--doux); }
 .sceau p:last-child { margin-bottom: 0; }
 .sceau pre { margin: 0 0 .8rem; padding: .8rem 1rem; border-radius: 8px; background: var(--creme); border: 1px solid var(--filet); font: 400 .8rem/1.5 var(--mono); overflow-x: auto; }
+
+/* Links to Stellar in its own night blue, the colour of its skies; lighter on
+   the dark theme, where the night blue would not read. */
+:root { --stellar: #16204a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --stellar: #a9b8f0; } }
+:root[data-theme="dark"] { --stellar: #a9b8f0; }
+a[href^="https://stellar.mesa.black"] { color: var(--stellar); }
+a[href^="https://stellar.mesa.black"]:hover { color: var(--vif); }
