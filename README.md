@@ -258,3 +258,7 @@ password, then a second factor once per device (trusted 30 days): the TOTP
 code, or a 6-digit code mailed to `ADMIN_EMAIL` (`src/Security/AdminUser.php`),
 each limited to 5 tries per 15 minutes. Sessions last
 30 days; 5 login attempts per 15 minutes.
+
+## License
+
+The Observatoire is released under the [MIT License](LICENSE): the code, and the measurements published under `releves/`.
