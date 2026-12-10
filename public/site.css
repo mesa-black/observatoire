@@ -53,7 +53,7 @@
 .cours h1 { margin: .5rem 0 1rem; font: 400 clamp(2.4rem, 6vw, 3.6rem)/1.05 var(--serif); }
 .cours h1 em { color: var(--vif); }
 .chapo-cours { margin: 0; max-width: 40rem; font-size: 1.12rem; color: var(--doux); }
-.sommaire { padding: 1rem 1.3rem; background: var(--papier); border: 1px solid var(--filet); border-radius: 12px; font-size: .88rem; }
+.sommaire { padding: 1rem 1.3rem; border-radius: 12px; font-size: .88rem; }
 .sommaire ol { margin: 0; padding-left: 1.3rem; }
 .sommaire li { margin: .15rem 0; line-height: 1.45; }
 .chapitre { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 1.5rem 3rem; align-items: start; margin-top: 3.2rem; padding-top: 1.8rem; border-top: 1px solid var(--filet); counter-increment: chapitre; scroll-margin-top: 1rem; }
@@ -67,13 +67,29 @@
     overflow-wrap: anywhere;
     padding: 1.3rem 1.4rem 1.4rem; border-radius: 14px; color: #2b1a08;
     background: radial-gradient(circle at 20% 10%, rgba(255, 255, 255, .25), transparent 40%),
-        repeating-linear-gradient(45deg, rgba(120, 80, 30, .05) 0 2px, transparent 2px 6px), #c9a878;
+        repeating-linear-gradient(45deg, rgba(120, 80, 30, .05) 0 2px, transparent 2px 6px),
+        /* Half transparent: the star chart shows through the kraft. On the
+           dark theme the kraft turns a deep brown, and the ink turns cream
+           (below) to keep its contrast. */
+        rgba(201, 168, 120, .5);
 }
 .encart-cours .sur { margin: 0 0 .5rem; color: #5b3b16; }
 .encart-cours .gros { display: block; font: 400 clamp(2rem, 4vw, 2.6rem)/1.05 var(--serif); }
 .encart-cours .gros em { color: #8a3f15; }
 .encart-cours p { margin: .7rem 0 0; font-size: .9rem; line-height: 1.5; color: #3b2610; }
 .encart-cours code { background: rgba(251, 247, 238, .6); border-color: rgba(90, 60, 20, .25); color: #2b1a08; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .encart-cours { color: #f6ead6; }
+    :root:not([data-theme="light"]) .encart-cours .sur { color: #f0cfa0; }
+    :root:not([data-theme="light"]) .encart-cours .gros em { color: #f2a66b; }
+    :root:not([data-theme="light"]) .encart-cours p { color: #efe0c8; }
+    :root:not([data-theme="light"]) .encart-cours code { background: rgba(0, 0, 0, .25); border-color: rgba(255, 230, 200, .25); color: #f6ead6; }
+}
+:root[data-theme="dark"] .encart-cours { color: #f6ead6; }
+:root[data-theme="dark"] .encart-cours .sur { color: #f0cfa0; }
+:root[data-theme="dark"] .encart-cours .gros em { color: #f2a66b; }
+:root[data-theme="dark"] .encart-cours p { color: #efe0c8; }
+:root[data-theme="dark"] .encart-cours code { background: rgba(0, 0, 0, .25); border-color: rgba(255, 230, 200, .25); color: #f6ead6; }
 .encart-direct { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px dashed rgba(90, 60, 20, .45); }
 .encart-direct .gros { font-family: var(--mono); font-size: clamp(1.1rem, 2.4vw, 1.45rem); word-break: break-all; }
 .encart-direct.hybride .gros { color: #6b4d0f; }
@@ -178,3 +194,28 @@ a.serie-plaque:hover { background: var(--p-scelle); color: var(--sur-scelle); }
 :root[data-theme="dark"] { --stellar: #a9b8f0; }
 a[href^="https://stellar.mesa.black"] { color: var(--stellar); }
 a[href^="https://stellar.mesa.black"]:hover { color: var(--vif); }
+
+/* A background for every public page (layout.html.twig and each relevé set
+   data-fond; a relevé's theme keeps its style and lends its ochre): an
+   engraved star chart, the pole
+   off the top right corner, as an old observatory's atlas. Drawn as an SVG
+   used as a mask, so that the page gives it its colour: the ochre of the
+   theme, ink on paper in light mode, amber on the night in dark mode. Fixed,
+   faint, never under the reader's attention. */
+:root[data-fond="carte"] body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto auto;
+    z-index: -1;
+    width: min(78rem, 110vw);
+    aspect-ratio: 1;
+    pointer-events: none;
+    background: var(--vif);
+    -webkit-mask: url("fonds/carte.svg") no-repeat 0 0 / 100%;
+    mask: url("fonds/carte.svg") no-repeat 0 0 / 100%;
+    opacity: .13;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"])[data-fond="carte"] body::before { opacity: .17; }
+}
+:root[data-theme="dark"][data-fond="carte"] body::before { opacity: .17; }
