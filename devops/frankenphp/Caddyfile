@@ -61,6 +61,9 @@
 	header @token Content-Type "application/timestamp-reply"
 	@anchor path *.ots
 	header @anchor Content-Type "application/octet-stream"
+	# The declaration's signature is JSON, not an OpenPGP signature.
+	@declarationSig path /.well-known/sablier.json.sig
+	header @declarationSig Content-Type "application/json"
 
 	# app.js and style.css are linked with ?v=<hash of their content>
 	# (App\Twig\AssetExtension): a new version is a new URL, so the old one can
