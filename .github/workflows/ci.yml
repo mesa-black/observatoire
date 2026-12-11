@@ -110,6 +110,11 @@ jobs:
     permissions:
       contents: read
       packages: write
+      # The provenance attestation: a token to ask Sigstore for a signing
+      # certificate in this run's name, and the right to store the result.
+      id-token: write
+      attestations: write
+      artifact-metadata: write
     # The digests of what was pushed: deploy pins them next to the tag.
     outputs:
       observatoire: ${{ steps.observatoire.outputs.digest }}
@@ -153,6 +158,18 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       -
+        # A signed statement beside the image: this digest was built by this
+        # workflow, from this commit of this repository (SLSA build
+        # provenance, in-toto). Signed through Sigstore with the run's own
+        # identity, so there is no key to keep or lose. Anybody checks it:
+        # gh attestation verify oci://ghcr.io/mesa-black/observatoire@sha256:… --owner mesa-black
+        name: Attest the build's provenance
+        uses: actions/attest@v4
+        with:
+          subject-name: ghcr.io/mesa-black/observatoire
+          subject-digest: ${{ steps.observatoire.outputs.digest }}
+          push-to-registry: true
+      -
         # handshake (devops/handshake): tells a reader's browser which key
         # exchange its connection negotiated, for the course. Its own image,
         # same commit tag; its tests run inside the build.
@@ -170,6 +187,18 @@ jobs:
             org.opencontainers.image.description=handshake, the TLS key exchange a browser just negotiated
           cache-from: type=gha,scope=handshake
           cache-to: type=gha,mode=max,scope=handshake
+      -
+        # A signed statement beside the image: this digest was built by this
+        # workflow, from this commit of this repository (SLSA build
+        # provenance, in-toto). Signed through Sigstore with the run's own
+        # identity, so there is no key to keep or lose. Anybody checks it:
+        # gh attestation verify oci://ghcr.io/mesa-black/handshake@sha256:… --owner mesa-black
+        name: Attest the build's provenance of handshake
+        uses: actions/attest@v4
+        with:
+          subject-name: ghcr.io/mesa-black/handshake
+          subject-digest: ${{ steps.handshake.outputs.digest }}
+          push-to-registry: true
 
   # GitOps, exactly as the blog: one line changed in k3s-stack, Argo CD does
   # the rest. Rollback = git revert of that commit.
