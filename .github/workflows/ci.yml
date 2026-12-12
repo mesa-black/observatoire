@@ -158,6 +158,20 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       -
+        # HIGH or CRITICAL, with a fix published: the job stops here, before
+        # the attestation, so this digest is never deployed. A vulnerability
+        # nobody has fixed yet does not block (there is nothing to rebuild
+        # with); K3S Stack's weekly scan keeps reading what runs. The amd64
+        # variant, the one the server runs. Trivy pinned by digest.
+        name: Known vulnerabilities with a fix
+        env:
+          DIGEST: ${{ steps.observatoire.outputs.digest }}
+        run: |
+          docker run --rm aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            image "ghcr.io/mesa-black/observatoire@$DIGEST" --platform linux/amd64 --scanners vuln \
+            --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 \
+            --skip-version-check --disable-telemetry
+      -
         # A signed statement beside the image: this digest was built by this
         # workflow, from this commit of this repository (SLSA build
         # provenance, in-toto). Signed through Sigstore with the run's own
@@ -227,6 +241,20 @@ jobs:
             org.opencontainers.image.description=handshake, the TLS key exchange a browser just negotiated
           cache-from: type=gha,scope=handshake
           cache-to: type=gha,mode=max,scope=handshake
+      -
+        # HIGH or CRITICAL, with a fix published: the job stops here, before
+        # the attestation, so this digest is never deployed. A vulnerability
+        # nobody has fixed yet does not block (there is nothing to rebuild
+        # with); K3S Stack's weekly scan keeps reading what runs. The amd64
+        # variant, the one the server runs. Trivy pinned by digest.
+        name: Known vulnerabilities with a fix in handshake
+        env:
+          DIGEST: ${{ steps.handshake.outputs.digest }}
+        run: |
+          docker run --rm aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            image "ghcr.io/mesa-black/handshake@$DIGEST" --platform linux/amd64 --scanners vuln \
+            --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 \
+            --skip-version-check --disable-telemetry
       -
         # A signed statement beside the image: this digest was built by this
         # workflow, from this commit of this repository (SLSA build

@@ -12,7 +12,7 @@
 # Postgres client. Nothing is fetched at run time.
 
 # Tag for the reader, digest for the machine (the index, so every architecture).
-FROM docker.io/dunglas/frankenphp:1.13.1-php8.5-alpine@sha256:16d4703cd476758d5cf54b558bfc7458b933b6fe2b9db0a6a4a9b0f11d2ff3cc AS frankenphp_upstream
+FROM docker.io/dunglas/frankenphp:1.14.1-php8.5-alpine@sha256:8870212ca8490c94509d5410f6bd7414298234b515b13d5bf68eb0f09a742414 AS frankenphp_upstream
 FROM docker.io/library/composer:2.8.12 AS composer_upstream
 
 # ------------------------------------------------------------------ base
@@ -24,8 +24,11 @@ WORKDIR /app
 # without root. This image listens on :8080, and the pod drops every capability
 # and forbids gaining any: the kernel would then refuse to exec a binary that
 # asks for one. Removed rather than granted back, as for the blog's Caddy.
+# Alpine's own fixes, published after the base image was, come first: the
+# image job refuses an image with a known, fixed vulnerability.
 # hadolint ignore=DL3018
-RUN apk add --no-cache --virtual .setcap libcap \
+RUN apk upgrade --no-cache \
+ && apk add --no-cache --virtual .setcap libcap \
  && setcap -r /usr/local/bin/frankenphp \
  && apk del .setcap
 
