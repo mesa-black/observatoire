@@ -41,4 +41,24 @@ final class PasskeyTest extends WebTestCase
         $options = json_decode((string) $client->getResponse()->getContent(), true, 16, \JSON_THROW_ON_ERROR);
         $this->assertSame('required', $options['authenticatorSelection']['residentKey']);
     }
+
+    public function testThePasskeyButtonOnlyAppearsOnceAKeyExists(): void
+    {
+        $client = static::createClient();
+        $client->disableReboot();
+        $em = static::getContainer()->get(\Doctrine\ORM\EntityManagerInterface::class);
+        $tool = new \Doctrine\ORM\Tools\SchemaTool($em);
+        $tool->dropDatabase();
+        $tool->createSchema($em->getMetadataFactory()->getAllMetadata());
+
+        // None registered: the browser would offer a key the server cannot accept.
+        $client->request('GET', '/admin/connexion');
+        $this->assertSelectorNotExists('#cle-connexion');
+        $this->assertSelectorExists('input[name="_password"]');
+
+        $em->persist(new \App\Entity\Passkey('id', 'Mac', [], new \DateTimeImmutable()));
+        $em->flush();
+        $client->request('GET', '/admin/connexion');
+        $this->assertSelectorExists('#cle-connexion');
+    }
 }
