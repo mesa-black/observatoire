@@ -218,7 +218,7 @@ td.sceau pre { white-space: pre-wrap; font-size: .75rem; max-width: 40rem; }
 .regles li.non { color: var(--vif); }
 .regles li.non::before { content: "✗"; left: 0; }
 .linkedin { background: #fff; color: #191919; padding: 12px 0 8px; font: 14px/1.43 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; align-self: start; position: sticky; top: 1rem; }
-.linkedin-tete { display: flex; gap: 8px; align-items: center; padding: 0 16px 8px; }
+.linkedin-tete { display: flex; gap: 8px; align-items: center; padding: 16px 16px 8px; }
 .linkedin-tete b { display: block; }
 .linkedin-tete small { color: #666; font-size: 12px; }
 .linkedin .avatar { width: 48px; height: 48px; border-radius: 50%; background: #1c2529; color: #dc915c; display: grid; place-items: center; font-weight: 600; }
