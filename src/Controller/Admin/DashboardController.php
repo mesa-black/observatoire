@@ -12,6 +12,7 @@ use App\Repository\PasskeyRepository;
 use App\Repository\SubscriberRepository;
 use Psr\Clock\ClockInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -21,7 +22,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class DashboardController extends AbstractController
 {
     #[Route('/admin', name: 'admin_index', methods: ['GET'])]
-    public function index(ReleveRepository $releves, SubscriberRepository $subscribers, NewsletterRepository $newsletters, PasskeyRepository $passkeys, ClockInterface $clock): Response
+    public function index(ReleveRepository $releves, SubscriberRepository $subscribers, NewsletterRepository $newsletters, PasskeyRepository $passkeys, LinkedinPostRepository $linkedin, ClockInterface $clock, #[Autowire('%kernel.project_dir%/public')] string $publicDir): Response
     {
         $now = $clock->now();
         $all = $releves->all();
@@ -39,6 +40,9 @@ final class DashboardController extends AbstractController
             'newsletters' => $history,
             'sent' => \count(array_filter($history, fn ($n) => Newsletter::SENT === $n->getStatus())),
             'passkeys' => $passkeys->all(),
+            // The LinkedIn text of each relevé to come, and whether its card exists.
+            'linkedin' => $linkedin->bodies(),
+            'cards' => array_map(static fn ($r) => is_file($publicDir.'/cards/releve-'.$r->number.'.png'), $all),
         ]);
     }
 

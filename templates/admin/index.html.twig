@@ -1,6 +1,21 @@
 {% extends 'admin/layout.html.twig' %}
 {% import 'admin/_ui.html.twig' as ui %}
 {% block title %}Tableau de bord{% endblock %}
+
+{# The LinkedIn post of a relevé to come: its text, or that it is still to write. #}
+{% macro linkedin(r, linkedin, cards) %}
+{% import 'admin/_ui.html.twig' as ui %}
+<div class="a-venir-linkedin">
+    {% set body = linkedin[r.number] ?? '' %}
+    {% if body %}
+        <p class="extrait">{{ body|length > 280 ? body|slice(0, 280)|trim ~ '…' : body }}</p>
+    {% else %}
+        <p class="discret">Pas encore de texte LinkedIn.</p>
+    {% endif %}
+    {% if not (cards[r.number] ?? false) %}<p class="discret">{{ ui.ico('alerte') }} Pas de carte de partage.</p>{% endif %}
+    <a href="{{ path('admin_releve_linkedin', {number: r.number}) }}" class="bouton second">{{ ui.ico('partage') }} {{ body ? 'Le post LinkedIn' : 'Écrire le post LinkedIn' }}</a>
+</div>
+{% endmacro %}
 {% block header_actions %}<a href="{{ path('admin_newsletter_new') }}" class="bouton">{{ ui.ico('plus') }} Nouvelle lettre</a>{% endblock %}
 {% block body %}
 <div class="stats">
@@ -23,6 +38,7 @@
                 <a href="{{ path('admin_releve_preview', {number: r.number}) }}" class="bouton second">{{ ui.ico('oeil') }} Aperçu</a>
                 <a href="{{ path('admin_newsletter_new') }}" class="bouton second">{{ ui.ico('lettre') }} Lettre pour ce relevé</a>
             </div>
+            {{ _self.linkedin(r, linkedin, cards) }}
         </li>
         {% endfor %}
         {% for d in drafts %}
@@ -32,6 +48,7 @@
             <div class="actions">
                 <a href="{{ path('admin_releve_preview', {number: d.number}) }}" class="bouton second">{{ ui.ico('oeil') }} Aperçu</a>
             </div>
+            {{ _self.linkedin(d, linkedin, cards) }}
         </li>
         {% endfor %}
     </ul>

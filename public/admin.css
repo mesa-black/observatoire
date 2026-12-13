@@ -233,3 +233,6 @@ td.sceau pre { white-space: pre-wrap; font-size: .75rem; max-width: 40rem; }
 .linkedin-lien small { color: #666; font-size: 12px; }
 .linkedin .discret { padding: 8px 16px 0; margin: 0; font-size: 12px; color: #666; }
 #linkedin textarea { font-family: var(--sans); font-size: 14px; line-height: 1.5; }
+.a-venir-linkedin { margin-top: .8rem; padding-top: .8rem; border-top: 1px dashed var(--filet); }
+.a-venir-linkedin .extrait { white-space: pre-wrap; font-size: .9rem; margin-bottom: .6rem; padding-left: .8rem; border-left: 3px solid #0a66c2; }
+.a-venir-linkedin .discret .ico { vertical-align: -3px; width: 16px; height: 16px; }

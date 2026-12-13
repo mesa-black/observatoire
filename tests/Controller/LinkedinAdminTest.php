@@ -38,6 +38,19 @@ final class LinkedinAdminTest extends WebTestCase
         $this->assertSelectorTextNotContains('#releve-1', 'LinkedIn ✓');
     }
 
+    public function testTheDashboardShowsTheTextOfEachReleveToCome(): void
+    {
+        $client = $this->loggedIn();
+        $client->request('GET', '/admin');
+        // Relevé 2 is to come, relevé 3 a draft: both still without a text.
+        $this->assertSelectorTextContains('.a-venir', 'Écrire le post LinkedIn');
+
+        $client->request('GET', '/admin/releve/2/linkedin');
+        $client->submitForm('Enregistrer', ['body' => 'Le relevé n° 2 arrive.']);
+        $client->request('GET', '/admin');
+        $this->assertSelectorTextContains('.a-venir-linkedin .extrait', 'Le relevé n° 2 arrive.');
+    }
+
     public function testAPublishedRelevePointsAtItsPublicAddress(): void
     {
         $client = $this->loggedIn();
