@@ -1,0 +1,53 @@
+{% extends 'admin/layout.html.twig' %}
+{% import 'admin/_ui.html.twig' as ui %}
+{% block title %}LinkedIn · relevé n° {{ releve.number }}{% endblock %}
+{% block fil %}<p class="fil"><a href="{{ path('admin_releves') }}">Relevés</a> › {{ releve.title }}</p>{% endblock %}
+{% block body %}
+<form method="post" class="deux" id="linkedin" data-url="{{ url }}" data-limit="{{ limit }}">
+    <div>
+        <section class="carte">
+            <label class="champ"><span>Le texte du post</span>
+                <textarea name="body" rows="18" spellcheck="true" lang="fr">{{ body }}</textarea>
+                <small><span id="linkedin-compte">{{ body|length }}</span> / {{ limit }} caractères{% if updated %} · enregistré le {{ updated|date('d/m/Y à H:i') }}{% endif %}</small></label>
+            {# Filled as one types; without the script, the same rules as a list. #}
+            <ul class="regles" id="linkedin-regles">
+                <li>Pour des praticiens : l'argument d'abord, pas les bases.</li>
+                <li>Les hashtags sur une ligne, à la fin, jamais dans le texte.</li>
+                <li>Pas de liste à flèches.</li>
+                <li>Le lien du relevé dans le texte, ou en premier commentaire.</li>
+            </ul>
+            <input type="hidden" name="_token" value="{{ csrf_token('linkedin-' ~ releve.number) }}">
+            <div class="actions">
+                <button type="submit">Enregistrer</button>
+                <button type="button" class="second" id="linkedin-copier" hidden>Copier le texte</button>
+                <button type="button" class="second" id="linkedin-copier-lien" hidden>Copier le lien</button>
+            </div>
+        </section>
+        <section class="carte">
+            <h2>{{ ui.ico('horloge') }} Quand poster</h2>
+            <p><span class="badge {{ state }}">{{ {publie: 'publié', draft: 'brouillon', 'a-venir': 'à venir'}[state] }}</span>
+            {% if state == 'publie' %}
+                En ligne depuis le {{ releve.publishedAt|date('d/m/Y à H:i') }} : le post peut partir.
+            {% elseif state == 'draft' %}
+                Brouillon : pas de date. Pas de post avant sa publication, sinon le lien mène à une page introuvable.
+            {% else %}
+                En ligne le {{ releve.publishedAt|date('d/m/Y à H:i') }} (Paris) : le post ce jour-là, pas avant.
+            {% endif %}</p>
+            <p class="discret">Le lien : <code>{{ url }}</code></p>
+            <p class="discret"><a href="{{ inspector }}" target="_blank" rel="noopener">{{ ui.ico('site') }} Ce que LinkedIn lit de ce lien</a>{% if state != 'publie' %}, par le lien d'aperçu signé : la page publique n'existe pas encore{% endif %}.</p>
+            {% if not card %}
+                <p class="erreur">{{ ui.ico('alerte') }} Pas de carte de partage pour ce relevé : LinkedIn montrerait le lien sans image. À dessiner avant de poster (<code>cards/README.md</code>), en <code>public/cards/releve-{{ releve.number }}.png</code>.</p>
+            {% endif %}
+        </section>
+    </div>
+    <aside class="carte serree linkedin" aria-label="Aperçu du post">
+        <div class="linkedin-tete"><span class="avatar">JN</span><span><b>Jérôme Nadaud</b><small>Maintenant · 🌐</small></span></div>
+        <div class="linkedin-texte" id="linkedin-apercu">{{ body }}</div>
+        <a class="linkedin-lien" href="{{ path('admin_releve_preview', {number: releve.number}) }}">
+            {% if card %}<img src="{{ card }}" alt="" width="1200" height="630">{% else %}<span class="sans-carte">pas de carte</span>{% endif %}
+            <span><b>Observatoire post-quantique · {{ releve.title }}</b><small>observatoire.mesa.black</small></span>
+        </a>
+        <p class="discret">Aperçu approché : LinkedIn replie le texte vers 210 caractères, moins sur un téléphone.</p>
+    </aside>
+</form>
+{% endblock %}

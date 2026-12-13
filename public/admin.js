@@ -65,3 +65,68 @@
     form.addEventListener('change', e => { if (e.target.name === 'when') label(); });
     label();
 })();
+
+// The LinkedIn post of a relevé: the preview, the count and the rules follow
+// the text. Nodes rather than HTML: nothing typed is ever parsed as markup.
+(() => {
+    'use strict';
+    const form = document.getElementById('linkedin');
+    if (!form) return;
+
+    const text = form.elements.body;
+    const preview = document.getElementById('linkedin-apercu');
+    const count = document.getElementById('linkedin-compte');
+    const rules = document.getElementById('linkedin-regles');
+    const url = form.dataset.url;
+    const limit = Number(form.dataset.limit);
+    const FOLD = 210;
+    let open = false;
+
+    // Three lines or about 210 characters, at a word boundary, as LinkedIn does.
+    const fold = s => {
+        let nl = -1;
+        for (let i = 0; i < 3; i++) { nl = s.indexOf('\n', nl + 1); if (nl < 0) break; }
+        if (nl >= 0 && nl < FOLD) return nl;
+        if (s.length <= FOLD) return -1;
+        const space = s.lastIndexOf(' ', FOLD);
+        return space > 0 ? space : FOLD;
+    };
+    const withTags = s => s.split(/((?:^|\s)#[\p{L}\p{N}_]+)/u).map((part, i) => {
+        if (i % 2 === 0) return document.createTextNode(part);
+        const space = part.match(/^\s*/)[0];
+        return [document.createTextNode(space), Object.assign(document.createElement('span'), { className: 'tag', textContent: part.slice(space.length) })];
+    }).flat();
+
+    const render = () => {
+        const s = text.value;
+        const length = [...s].length;
+        count.textContent = length;
+        const at = fold(s);
+        if (at < 0 || open) {
+            preview.replaceChildren(...withTags(s));
+        } else {
+            const more = Object.assign(document.createElement('span'), { className: 'plus', textContent: '… voir plus' });
+            more.addEventListener('click', () => { open = true; render(); });
+            preview.replaceChildren(...withTags(s.slice(0, at).trimEnd()), more);
+        }
+        const paragraphs = s.trim().split(/\n\s*\n/);
+        const body = paragraphs.slice(0, -1).join('\n');
+        const checks = [
+            [s.trim() !== '', 'Un texte'],
+            [length <= limit, `Sous la limite de ${limit} caractères`],
+            [!/(^|\s)#[\p{L}\p{N}_]/u.test(body), 'Les hashtags seulement dans le dernier paragraphe'],
+            [!/^\s*(→|->|➡|▶)/m.test(s), 'Pas de liste à flèches'],
+            [s.includes(url), 'Le lien du relevé dans le texte (sinon, en premier commentaire)'],
+        ];
+        rules.replaceChildren(...checks.map(([ok, label]) => Object.assign(document.createElement('li'), { className: ok ? 'ok' : 'non', textContent: label })));
+    };
+    text.addEventListener('input', () => { open = false; render(); });
+
+    const copy = (button, value, done) => {
+        button.hidden = false;
+        button.addEventListener('click', () => navigator.clipboard.writeText(value()).then(() => { button.textContent = done; }));
+    };
+    copy(document.getElementById('linkedin-copier'), () => text.value, 'Copié');
+    copy(document.getElementById('linkedin-copier-lien'), () => url, 'Lien copié');
+    render();
+})();

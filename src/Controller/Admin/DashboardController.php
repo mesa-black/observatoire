@@ -6,6 +6,7 @@ use App\Entity\Newsletter;
 use App\Releve\DataBuilder;
 use App\Releve\ReleveRepository;
 use App\Releve\SealVerifier;
+use App\Repository\LinkedinPostRepository;
 use App\Repository\NewsletterRepository;
 use App\Repository\PasskeyRepository;
 use App\Repository\SubscriberRepository;
@@ -42,7 +43,7 @@ final class DashboardController extends AbstractController
     }
 
     #[Route('/admin/releves', name: 'admin_releves', methods: ['GET'])]
-    public function releves(ReleveRepository $releves, SealVerifier $seals, ClockInterface $clock, string $probesDir): Response
+    public function releves(ReleveRepository $releves, SealVerifier $seals, LinkedinPostRepository $linkedin, ClockInterface $clock, string $probesDir): Response
     {
         $all = array_reverse($releves->all(), true);
         $sceaux = [];
@@ -58,6 +59,8 @@ final class DashboardController extends AbstractController
             // Optional monthly probe runs (probe CronJob), newest first: for
             // review only, a relevé is still made by hand and committed.
             'probes' => array_reverse(array_map('basename', glob($probesDir.'/*', \GLOB_ONLYDIR) ?: [])),
+            // Which relevés already have their LinkedIn text.
+            'linkedin' => $linkedin->written(),
         ]);
     }
 

@@ -62,6 +62,7 @@
                 <td class="fin">
                     <div class="actions">
                         {% if r.isPublishedAt(now) %}<a href="{{ path('releve', {number: r.number}) }}" class="bouton second">{{ ui.ico('site') }} Voir</a>{% else %}<a href="{{ path('admin_releve_preview', {number: r.number}) }}" class="bouton second">{{ ui.ico('oeil') }} Aperçu</a>{% endif %}
+                        <a href="{{ path('admin_releve_linkedin', {number: r.number}) }}" class="bouton second">{{ ui.ico('partage') }} LinkedIn{% if linkedin[r.number] ?? false %} ✓{% endif %}</a>
                         {# Once checked, the weekly tick checks it again; resealed, it is unchecked again. #}
                         {% if s.sealed and not s.checked %}
                             <form method="post" action="{{ path('admin_releve_verify', {number: r.number}) }}">
