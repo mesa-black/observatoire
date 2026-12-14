@@ -3,10 +3,12 @@
     "_regime": "A public site that publishes monthly measurements, with a newsletter and an administration. No framework of its own applies to its cryptography: the general regime.",
     "regime": "general",
     "jurisdiction": "FR",
-    "_probe": "What the site negotiates is decided by the server, not by these files: the site itself, and the service that reports a reader's own handshake.",
+    "_probe": "What the site negotiates is decided by the server, not by these files: the site itself, the service that reports a reader's own handshake, the mail domain its newsletter is signed with, and the Brevo API it hands each letter to.",
     "probe": [
         "observatoire.mesa.black",
-        "handshake.mesa.black"
+        "handshake.mesa.black",
+        "mx://mesa.black",
+        "api.brevo.com"
     ],
     "default_lifetime_years": 3,
     "_signing": "The key expected for this repository's reports and for the endorsement of this declaration. Its public halves live here, so changing it is a commit somebody reads; its private halves live in ~/.sablier and never enter the repository.",
@@ -45,6 +47,12 @@
             "note": "Mot de passe (Argon2), secret TOTP, passkeys et code envoyé par e-mail : de quoi entrer dans l'administration, pas des données à garder secrètes longtemps. Les secrets tournent avec create-secret.sh, et chaque rotation oublie les appareils de confiance ; les passkeys restent sur les appareils de leur titulaire.",
             "declared_by": "Jérôme Nadaud",
             "declared_on": "2026-11-17"
+        }
+    },
+    "accepted": {
+        "4278d11e": {
+            "reason": "MTA-STS stays in testing until the TLS reports show no failure; enforce is planned after 17 December 2026, before the piece of 6 January says so.",
+            "until": "2027-01-05"
         }
     }
 }
