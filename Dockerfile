@@ -93,8 +93,8 @@ RUN set -eux; \
 # PHP with sodium and the openssl binary (3.5, for ML-DSA), both in the base.
 FROM --platform=$BUILDPLATFORM frankenphp_upstream AS sablier_release
 
-ARG SABLIER_VERSION=0.19.0
-ADD --checksum=sha256:96b82b702a387b546ebaca2fe9fcb583ae13444e0adbdd812ebebb7067057a8b \
+ARG SABLIER_VERSION=0.20.0
+ADD --checksum=sha256:1318ee03f55c2c800b45f22cbe06c2f73ee80626b18c708b5e5257071c7ed6d2 \
 	https://github.com/mesa-black/sablier/releases/download/v${SABLIER_VERSION}/sablier-${SABLIER_VERSION}.tar.gz /tmp/sablier.tar.gz
 RUN set -eux; \
 	mkdir /opt/sablier; \

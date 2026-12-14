@@ -15,7 +15,7 @@ BT 0 g /F2 15.0 Tf 56.00 769.89 Td (Rapport d'audit — Observatoire post-quantiqu
 0.85 G 0.4 w 56.00 745.19 m 539.28 745.19 l S
 BT 0 g /F1 9.5 Tf 56.00 739.19 Td (Rapport d'audit) Tj ET
 BT 0 g /F2 11.5 Tf 56.00 710.08 Td (Observatoire post-quantique) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 690.21 Td (Exposition cryptographique et durées de confidentialité · 14/12/2026 10:22 UTC) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 690.21 Td (Exposition cryptographique et durées de confidentialité · 14/12/2026 23:17 UTC) Tj ET
 BT 0 g /F2 11.5 Tf 56.00 661.10 Td (Sommaire) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 641.23 Td (-) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 641.23 Td (Objet et périmètre) Tj ET
@@ -51,11 +51,11 @@ BT 0 g /F1 9.5 Tf 206.00 388.82 Td ([à compléter]) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 373.71 Td (Périmètre analysé) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 373.71 Td (.) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 358.60 Td (Date de l'analyse) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 358.60 Td (14/12/2026 10:22 UTC) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 358.60 Td (14/12/2026 23:17 UTC) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 343.49 Td (Volume examiné) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 343.49 Td (314 fichiers lus) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 328.38 Td (Outil) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 328.38 Td (Sablier 0.19.0) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 328.38 Td (Sablier 0.20.0) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 313.27 Td (Commande exécutée) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 313.27 Td (/sablier/bin/sablier scan . --out=public/audit/report.html) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 300.16 Td (--audit=public/audit/audit.html --pdf=public/audit/report.pdf --lang=fr) Tj ET
@@ -73,7 +73,7 @@ BT 0 g /F1 9.5 Tf 56.00 122.19 Td (ce qui est réellement négocié, que le dépôt p
 BT 0 g /F1 9.5 Tf 56.00 104.08 Td (L'inventaire est ensuite croisé avec la durée pendant laquelle chaque catégorie de donnée doit rester) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 90.97 Td (confidentielle. Le raisonnement est celui de l'inégalité de Mosca \(2015\), simplifié :) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 72.86 Td (année de l'analyse + durée de confidentialité déclarée > péremption de l'algorithme  =>  la donnée déjà émise est) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.19.0 · 1/9) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.20.0 · 1/9) Tj ET
 
 endstream
 endobj
@@ -146,7 +146,7 @@ BT 0 g /F1 9.5 Tf 56.00 120.71 Td (-) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 120.71 Td (2 fichier\(s\) de configuration de framework \(PHP\) lu\(s\) : aucun algorithme déclaré.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 104.60 Td (-) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 104.60 Td (15 script\(s\) et Dockerfile lu\(s\) : aucune commande cryptographique.) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.19.0 · 2/9) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.20.0 · 2/9) Tj ET
 
 endstream
 endobj
@@ -217,7 +217,7 @@ BT 0 g /F1 8.5 Tf 297.64 195.25 Td (déployé, et exigée pour les visas de sécurit
 BT 0 g /F1 8.5 Tf 297.64 183.52 Td (2030, l'ANSSI estime qu'il ne sera plus raisonnable d'acquérir) Tj ET
 BT 0 g /F1 8.5 Tf 297.64 171.79 Td (un produit sans post-quantique.) Tj ET
 0.85 G 0.4 w 56.00 157.06 m 539.28 157.06 l S
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.19.0 · 3/9) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.20.0 · 3/9) Tj ET
 
 endstream
 endobj
@@ -337,7 +337,7 @@ BT 0 g /F1 8.5 Tf 345.97 102.03 Td (self::mailbox\($email\)\)\)-) Tj ET
 BT 0 g /F1 8.5 Tf 345.97 90.30 Td (>consume\(…) Tj ET
 BT 0 g /F1 8.5 Tf 442.62 148.95 Td (haute) Tj ET
 0.85 G 0.4 w 56.00 75.57 m 539.28 75.57 l S
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.19.0 · 4/9) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.20.0 · 4/9) Tj ET
 
 endstream
 endobj
@@ -458,7 +458,7 @@ BT 0 g /F1 8.5 Tf 345.97 204.98 Td (ensuite, tout est public.) Tj ET
 BT 0 g /F1 8.5 Tf 442.62 240.17 Td (Jérôme Nadaud ·) Tj ET
 BT 0 g /F1 8.5 Tf 442.62 228.44 Td (2026-11-17) Tj ET
 0.85 G 0.4 w 56.00 190.25 m 539.28 190.25 l S
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.19.0 · 5/9) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.20.0 · 5/9) Tj ET
 
 endstream
 endobj
@@ -560,7 +560,7 @@ BT 0.35 g /F1 8.0 Tf 493.28 124.65 Td (0 an) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 95.65 Td (Chaque barre est la durée pendant laquelle la donnée doit rester confidentielle. Elle passe en rouge quand un) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 82.54 Td (algorithme récoltable la protège au-delà du trait de péremption — dépasser le trait sans être rouge signifie que la) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 69.43 Td (donnée dure longtemps, mais qu'elle est protégée par de la cryptographie qui tiendra.) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.19.0 · 6/9) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.20.0 · 6/9) Tj ET
 
 endstream
 endobj
@@ -618,7 +618,7 @@ BT 0 g /F1 9.5 Tf 206.00 99.25 Td (exposée à la récolte différée.) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 84.14 Td (Authenticité) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 84.14 Td (Ce que protège une signature : l'origine est établie. Une signature ne se) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 71.03 Td (capture pas pour être forgée plus tard ; l'urgence ne porte que sur les ancres) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.19.0 · 7/9) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.20.0 · 7/9) Tj ET
 
 endstream
 endobj
@@ -626,7 +626,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 21 0 R /F2 22 0 R /F3 23 0 R >> >> /Contents 18 0 R >>
 endobj
 18 0 obj
-<< /Length 6062 >>
+<< /Length 6314 >>
 stream
 BT 0 g /F1 9.5 Tf 206.00 785.89 Td (de confiance à longue durée.) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 770.78 Td (Durée de confidentialité) Tj ET
@@ -663,28 +663,29 @@ BT 0 g /F1 9.5 Tf 56.00 434.71 Td (ces conclusions. Aucune signature de ce rappo
 BT 0 g /F1 9.5 Tf 56.00 421.60 Td (de la machine qui a signé. Sa limite : le jeton est signé en RSA-4096, que ce rapport classe lui-même comme) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 408.49 Td (vulnérable au quantique — c'est une preuve pour un litige dans les prochaines années, pas pour 2040.) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 390.38 Td (ancrage Bitcoin) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 390.38 Td (en attente · soumis à alice.btc.calendar.opentimestamps.org,) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 377.27 Td (bob.btc.calendar.opentimestamps.org, finney.calendar.eternitywall.com,) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 364.16 Td (btc.calendar.catallaxy.com le 14/12/2026 10:22 UTC, complet d'ici quelques) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 351.05 Td (heures) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 331.94 Td (Ce que l'ancrage établira : que l'empreinte ci-dessus existait au plus tard à un bloc de la chaîne Bitcoin, sans) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 318.83 Td (autorité à croire. Tant que la transaction des calendriers n'est pas dans un bloc, le fichier dit seulement quels) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 305.72 Td (calendriers interroger ; sablier verify le complète alors, et à partir de là la preuve n'a plus besoin d'eux.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 287.61 Td (Se vérifie sans aucune autorité, avec la preuve déposée à côté du rapport : ots verify -d) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 274.50 Td (0df4d0c9cdab0c64ab66f3e64dfc5ce0480903ca11e29f7ee1e8233f3412f0ec report.html.ots) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 256.39 Td (Le client officiel \(pip install opentimestamps-client\) prend l'en-tête du bloc auprès d'un nœud Bitcoin à vous. sablier) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 243.28 Td (verify le prend auprès de deux explorateurs publics qui doivent concorder, et vérifie lui-même la preuve de travail) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 230.17 Td (de l'en-tête plutôt que de les croire ; sur une machine sans réseau, l'en-tête se passe à la main avec) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 217.06 Td (--block-header.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 198.95 Td (Ce rapport porte deux signatures : Ed25519, vérifiable partout, et ML-DSA-65, qui résiste aux algorithmes) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 185.84 Td (quantiques connus. Aucune ne remplace l'autre — c'est l'hybridation que l'ANSSI demande, appliquée ici au) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 172.73 Td (document lui-même.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 154.62 Td (Vérification par un tiers : sablier verify report.html.sig --declare=sablier.json) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 136.51 Td (Ce document a sa propre signature, dans le fichier audit.html.page.sig déposé à côté de lui. Elle est calculée sur) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 123.40 Td (une empreinte du fichier — changez un seul caractère et l'empreinte change complètement —, si bien que si un seul) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 110.29 Td (caractère de ce document est modifié, la vérification échoue. Le PDF, quand il y en a un, a la sienne à côté de lui,) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 97.18 Td (de la même façon. Pour la vérifier : sablier verify audit.html.page.sig --declare=sablier.json) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.19.0 · 8/9) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 390.38 Td (bloc 980118 · 14/12/2026 10:33 UTC) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 371.27 Td (Ce que l'ancrage établit : l'empreinte ci-dessus existait au plus tard à ce bloc de la chaîne Bitcoin, que des milliers) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 358.16 Td (de machines indépendantes détiennent. Personne n'a à être cru : la preuve est une suite d'opérations SHA-256) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 345.05 Td (qui mène de l'empreinte à la racine de Merkle du bloc, vérifiée sans cet outil et sans aucun certificat. Ses limites :) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 331.94 Td (elle prouve quand, pas qui — c'est le rôle de la signature. Face à un ordinateur quantique, la preuve elle-même) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 318.83 Td (n'est faite que d'empreintes \(SHA-256, parfois RIPEMD-160\), que l'algorithme de Grover affaiblit sans les casser :) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 305.72 Td (elle n'expire pas comme le RSA des jetons ; que la chaîne Bitcoin garde son consensus à travers cette transition) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 292.61 Td (est hors de ce que la preuve peut dire.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 274.50 Td (Se vérifie sans aucune autorité, avec la preuve déposée à côté du rapport : ots verify -d) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 261.39 Td (0df4d0c9cdab0c64ab66f3e64dfc5ce0480903ca11e29f7ee1e8233f3412f0ec report.html.ots) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 243.28 Td (Le client officiel \(pip install opentimestamps-client\) prend l'en-tête du bloc auprès d'un nœud Bitcoin à vous. sablier) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 230.17 Td (verify le prend auprès de deux explorateurs publics qui doivent concorder, et vérifie lui-même la preuve de travail) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 217.06 Td (de l'en-tête plutôt que de les croire ; sur une machine sans réseau, l'en-tête se passe à la main avec) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 203.95 Td (--block-header.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 185.84 Td (Ce rapport porte deux signatures : Ed25519, vérifiable partout, et ML-DSA-65, qui résiste aux algorithmes) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 172.73 Td (quantiques connus. Aucune ne remplace l'autre — c'est l'hybridation que l'ANSSI demande, appliquée ici au) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 159.62 Td (document lui-même.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 141.51 Td (Vérification par un tiers : sablier verify report.html.sig --declare=sablier.json) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 123.40 Td (Ce document a sa propre signature, dans le fichier audit.html.page.sig déposé à côté de lui. Elle est calculée sur) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 110.29 Td (une empreinte du fichier — changez un seul caractère et l'empreinte change complètement —, si bien que si un seul) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 97.18 Td (caractère de ce document est modifié, la vérification échoue. Le PDF, quand il y en a un, a la sienne à côté de lui,) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 84.07 Td (de la même façon. Pour la vérifier : sablier verify audit.html.page.sig --declare=sablier.json) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.20.0 · 8/9) Tj ET
 
 endstream
 endobj
@@ -697,7 +698,7 @@ stream
 BT 0 g /F2 10.0 Tf 56.00 785.89 Td (Déclaration de l'auditeur) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 768.09 Td (Aucune déclaration de l'auditeur n'a été fournie. Elle doit être rédigée, datée et signée avant que ce document soit) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 754.98 Td (produit devant un tiers.) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.19.0 · 9/9) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Observatoire post-quantique · Sablier 0.20.0 · 9/9) Tj ET
 
 endstream
 endobj
@@ -711,7 +712,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
 endobj
 24 0 obj
-<< /Title (Rapport d'audit — Observatoire post-quantique) /Producer (Sablier 0.19.0) /CreationDate (D:20261214102236) >>
+<< /Title (Rapport d'audit — Observatoire post-quantique) /Producer (Sablier 0.20.0) /CreationDate (D:20261214231723) >>
 endobj
 xref
 0 25
@@ -734,14 +735,14 @@ xref
 0000037926 00000 n 
 0000042885 00000 n 
 0000043042 00000 n 
-0000049156 00000 n 
-0000049313 00000 n 
-0000049773 00000 n 
-0000049871 00000 n 
-0000049974 00000 n 
-0000050070 00000 n 
+0000049408 00000 n 
+0000049565 00000 n 
+0000050025 00000 n 
+0000050123 00000 n 
+0000050226 00000 n 
+0000050322 00000 n 
 trailer
 << /Size 25 /Root 1 0 R /Info 24 0 R >>
 startxref
-50207
+50459
 %%EOF
