@@ -12,11 +12,12 @@ framework:
             limit: 3
             interval: '1 day'
         # Whatever the number of clients, the form makes us send at most this
-        # many confirmation mails a day: far above a real day, far below what
-        # would hurt the sender's reputation.
+        # many confirmation mails a day. 200 until 2026-12-11: robots spread
+        # over many addresses sent up to 69 a day to strangers, while a real
+        # day counts none or one.
         subscribe_all:
             policy: fixed_window
-            limit: 200
+            limit: 20
             interval: '1 day'
         # The passkey login asks for options before anyone is logged in, and
         # each request keeps a challenge in a session: a few per minute is

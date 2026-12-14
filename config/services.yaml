@@ -57,6 +57,10 @@ when@test:
         App\Releve\PreviewLinks:
             autowire: true
             public: true
+        # Fetched by NewsletterFlowTest to stamp its forms.
+        App\Newsletter\FormStamp:
+            autowire: true
+            public: true
         # Time stands still in tests, and they move it themselves.
         Psr\Clock\ClockInterface:
             class: Symfony\Component\Clock\MockClock

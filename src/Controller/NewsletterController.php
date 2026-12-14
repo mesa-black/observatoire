@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Subscriber;
+use App\Newsletter\FormStamp;
 use App\Newsletter\Subscriptions;
 use App\Newsletter\TooManyRequests;
 use App\Newsletter\UndeliverableAddress;
@@ -26,6 +27,7 @@ final class NewsletterController extends AbstractController
 {
     public function __construct(
         private readonly Subscriptions $subscriptions,
+        private readonly FormStamp $stamp,
         #[Autowire('%env(bool:NEWSLETTER_ENABLED)%')]
         private readonly bool $enabled,
     ) {
@@ -47,6 +49,11 @@ final class NewsletterController extends AbstractController
         // The field humans never see (site.css hides it): only robots fill it.
         // They get the same answer as everyone, and no mail is sent.
         if ('' !== (string) $request->request->get('site', '')) {
+            return $this->requested();
+        }
+        // Posted within seconds of the page, or replayed from a page fetched
+        // long ago: a robot. The same answer again, and no mail.
+        if (!$this->stamp->isHuman((string) $request->request->get('cachet', ''))) {
             return $this->requested();
         }
         $email = Subscriptions::normalize((string) $request->request->get('email', ''));

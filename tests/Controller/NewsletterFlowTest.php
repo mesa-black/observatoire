@@ -4,6 +4,7 @@ namespace App\Tests\Controller;
 
 use App\Entity\Newsletter;
 use App\Entity\Subscriber;
+use App\Newsletter\FormStamp;
 use App\Newsletter\Sender;
 use App\Repository\SubscriberRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -36,7 +37,7 @@ final class NewsletterFlowTest extends WebTestCase
     public function testSubscribeConfirmReceiveUnsubscribe(): void
     {
         // 1. The form: a mail goes out, nothing is confirmed yet.
-        $this->client->request('POST', '/newsletter', ['email' => ' Lecteur@Example.org '], server: ['HTTP_SEC_FETCH_SITE' => 'same-origin']);
+        $this->subscribe(['email' => ' Lecteur@Example.org '], server: ['HTTP_SEC_FETCH_SITE' => 'same-origin']);
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('h1', 'Vérifiez votre messagerie');
         $this->assertEmailCount(1);
@@ -87,7 +88,7 @@ final class NewsletterFlowTest extends WebTestCase
 
     public function testAnExpiredConfirmationLinkDoesNothing(): void
     {
-        $this->client->request('POST', '/newsletter', ['email' => 'tard@example.org']);
+        $this->subscribe(['email' => 'tard@example.org']);
         $confirm = $this->link($this->getMailerMessage(0), '/confirmation/');
 
         $this->clock()->modify('+8 days');
@@ -99,49 +100,76 @@ final class NewsletterFlowTest extends WebTestCase
 
     public function testTheAnswerNeverTellsWhetherAnAddressIsKnown(): void
     {
-        $this->client->request('POST', '/newsletter', ['email' => 'deja@example.org']);
+        $this->subscribe(['email' => 'deja@example.org']);
         $first = $this->client->getResponse()->getContent();
         $this->subscriber('deja@example.org')->confirm($this->clock()->now());
         $this->em()->flush();
 
-        $this->client->request('POST', '/newsletter', ['email' => 'deja@example.org']);
+        $this->subscribe(['email' => 'deja@example.org']);
         $this->assertSame($first, $this->client->getResponse()->getContent());
         $this->assertEmailCount(0, message: 'no second mail to a confirmed reader');
     }
 
     public function testRobotsAndOtherSitesAndFloodsAreTurnedAway(): void
     {
-        $this->client->request('POST', '/newsletter', ['email' => 'robot@example.org', 'site' => 'http://spam']);
+        $this->subscribe(['email' => 'robot@example.org', 'site' => 'http://spam']);
         $this->assertResponseIsSuccessful();
         $this->assertEmailCount(0);
 
-        $this->client->request('POST', '/newsletter', ['email' => 'a@example.org'], server: ['HTTP_SEC_FETCH_SITE' => 'cross-site']);
+        $this->subscribe(['email' => 'a@example.org'], server: ['HTTP_SEC_FETCH_SITE' => 'cross-site']);
         $this->assertResponseStatusCodeSame(403);
 
-        $this->client->request('POST', '/newsletter', ['email' => 'pas une adresse']);
+        $this->subscribe(['email' => 'pas une adresse']);
         $this->assertResponseStatusCodeSame(422);
 
         // Per mailbox: three a day.
         for ($i = 0; $i < 3; ++$i) {
-            $this->client->request('POST', '/newsletter', ['email' => 'cible@example.org']);
+            $this->subscribe(['email' => 'cible@example.org']);
             $this->assertResponseIsSuccessful();
         }
-        $this->client->request('POST', '/newsletter', ['email' => 'cible@example.org']);
+        $this->subscribe(['email' => 'cible@example.org']);
         $this->assertResponseStatusCodeSame(429);
         // The same inbox under another spelling counts as the same inbox.
-        $this->client->request('POST', '/newsletter', ['email' => 'cible+autre@example.org']);
+        $this->subscribe(['email' => 'cible+autre@example.org']);
         $this->assertResponseStatusCodeSame(429);
+    }
+
+    public function testAFormPostedTooFastOrReplayedSendsNothing(): void
+    {
+        $stamp = static::getContainer()->get(FormStamp::class);
+
+        // Within a second of the page: a robot. The same answer, no mail.
+        $this->client->request('POST', '/newsletter', ['email' => 'vite@example.org', 'cachet' => $stamp->issue()]);
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('h1', 'Vérifiez votre messagerie');
+        // A page fetched two days ago, its form posted again and again.
+        $this->client->request('POST', '/newsletter', ['email' => 'rejoue@example.org', 'cachet' => $stamp->issue($this->clock()->now()->modify('-2 days'))]);
+        // No stamp, or a forged one.
+        $this->client->request('POST', '/newsletter', ['email' => 'sans@example.org']);
+        $this->client->request('POST', '/newsletter', ['email' => 'faux@example.org', 'cachet' => '1797000000.0123456789abcdef']);
+        $this->assertEmailCount(0);
+        $this->assertNull(static::getContainer()->get(SubscriberRepository::class)->findOneBy(['email' => 'vite@example.org']));
+
+        // A person who read the paragraph first.
+        $this->client->request('POST', '/newsletter', ['email' => 'lecteur@example.org', 'cachet' => $stamp->issue($this->clock()->now()->modify('-20 seconds'))]);
+        $this->assertEmailCount(1);
+    }
+
+    public function testTheFormCarriesItsStamp(): void
+    {
+        $this->client->request('GET', '/releve/1');
+        $this->assertMatchesRegularExpression('/^\d+\.[0-9a-f]{16}$/', (string) $this->client->getCrawler()->filter('form.lettre-form input[name="cachet"]')->attr('value'));
     }
 
     public function testADomainThatTakesNoMailGetsNoMail(): void
     {
-        $this->client->request('POST', '/newsletter', ['email' => 'lecteur@no-mail.test']);
+        $this->subscribe(['email' => 'lecteur@no-mail.test']);
         $this->assertResponseStatusCodeSame(422);
         $this->assertSelectorTextContains('h1', 'Adresse injoignable');
         $this->assertEmailCount(0);
 
         // When DNS cannot tell, the reader is not turned away.
-        $this->client->request('POST', '/newsletter', ['email' => 'lecteur@dns-down.test']);
+        $this->subscribe(['email' => 'lecteur@dns-down.test']);
         $this->assertResponseIsSuccessful();
         $this->assertEmailCount(1);
     }
@@ -157,6 +185,18 @@ final class NewsletterFlowTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->em()->clear();
         $this->subscriber('reste@example.org');
+    }
+
+    /**
+     * The form as a person posts it: shown twenty seconds earlier.
+     *
+     * @param array<string, string> $fields
+     * @param array<string, string> $server
+     */
+    private function subscribe(array $fields, array $server = []): void
+    {
+        $stamp = static::getContainer()->get(FormStamp::class)->issue($this->clock()->now()->modify('-20 seconds'));
+        $this->client->request('POST', '/newsletter', $fields + ['cachet' => $stamp], server: $server);
     }
 
     private function link(?RawMessage $email, string $path): string

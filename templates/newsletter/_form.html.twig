@@ -20,6 +20,8 @@
             <label for="lettre-site">Ne pas remplir</label>
             <input type="text" id="lettre-site" name="site" tabindex="-1" autocomplete="off">
         </div>
+        {# When the form was shown, signed: posted too fast, or replayed a day later, no mail. #}
+        <input type="hidden" name="cachet" value="{{ lettre_cachet() }}">
         <p class="lettre-note">Un message de confirmation vous sera envoyé : sans clic de votre part, rien n'est gardé. <a href="{{ path('privacy') }}">Ce qui est conservé, et pourquoi</a>.</p>
     </form>
 </section>
