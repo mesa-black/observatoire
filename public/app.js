@@ -2465,7 +2465,7 @@
             oeufs: [h('span', { class: 'c-ruban' })],
         }[focus] || [];
         document.documentElement.classList.add('carte-mode');
-        document.body.replaceChildren(h('div', { class: `carte carte-${focus}` },
+        document.body.replaceChildren(h('div', { class: `vignette vignette-${focus}` },
             h('div', { class: 'c-objet' },
                 h('span', { class: 'c-haut' }, 'Observatoire'),
                 h('span', { class: 'c-nom' }, 'Post-quantique'),
