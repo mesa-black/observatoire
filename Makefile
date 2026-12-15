@@ -4,7 +4,6 @@
 #   make install     composer install
 #   make test        PHPUnit
 #   make stan        PHPStan
-#   make sync        pull app.js, style.css, fonts and index.html from the prototype
 #   make releve N=2 DATE=2026-10-16   copy one measurement into releves/2/
 #   make image       the production image
 #   make run         serve the production image on http://localhost:8080
@@ -17,7 +16,7 @@ DEV_IMAGE = localhost/observatoire-dev
 IMAGE = localhost/observatoire
 PHP = podman run --rm -i -v "$(CURDIR):/app" -w /app -e COMPOSER_HOME=/app/var/composer $(DEV_IMAGE)
 
-.PHONY: dev-image install test stan sync releve image run console endorse audit seal anchor
+.PHONY: dev-image install test stan releve image run console endorse audit seal anchor
 
 dev-image:
 	podman build --target frankenphp_dev -t $(DEV_IMAGE) .
@@ -36,9 +35,6 @@ stan:
 # make console CMD="app:admin:totp"
 console:
 	$(PHP) php bin/console $(CMD)
-
-sync:
-	sh bin/sync-prototype "$(PROTO)"
 
 releve:
 	sh bin/add-releve "$(PROTO)" "$(N)" "$(DATE)"

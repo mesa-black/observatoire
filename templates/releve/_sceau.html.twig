@@ -1,6 +1,6 @@
 {# The seal of the relevé's files, as Sablier last found it on this server,
-   and how to check it without trusting this server. Included by
-   bin/sync-prototype in the method, before the table of every relevé. #}
+   and how to check it without trusting this server. Included in
+   show.html.twig in the method, before the table of every relevé. #}
 {% if sceau|default(null) %}
 {% set attested = (sceau.timestamps ?? [])|filter(t => t.state in ['valid', 'untrusted'])|map(t => t.authority ?: t.file) %}
 {% set anchored = (sceau.anchors ?? [])|filter(a => a.state == 'valid')|first %}

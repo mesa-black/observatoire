@@ -18,8 +18,8 @@ still open: [SETUP.md](SETUP.md).
 | `releves/N/` | One relevé: `meta.json` (number, measurement date, publication time in Paris, title, intro) and the prototype's files for that date, verbatim: `DATE.jsonl`, `.self.jsonl`, `.cost.jsonl`, `.self.cost.jsonl`, `.csp.jsonl`, `.self.csp.jsonl`, `.domains.json` (the list snapshot), `.meta.json` (optional, the prototype's own: passed to the page as `meta`) |
 | `src/Releve/DataBuilder.php` | `build.sh`'s jq, in PHP. Same data, key order included: `tests/Releve/DataBuilderTest.php` compares it with the prototype's output for each relevé, copied to `tests/fixtures/` (`data-2026-10-15.js` for relevé 1, `data-2026-11-02.js` for relevé 2, and the drafts') |
 | `src/Releve/ReleveRepository.php` | Publication gating: a relevé exists for the public once its time (Paris) has come, 404 before |
-| `templates/releve/show.html.twig` | **Generated** from the prototype's `index.html` by `make sync` |
-| `public/app.js`, `style.css`, `fonts/` | **Copied** from the prototype by `make sync`; `app.js` with one line changed (below) |
+| `templates/releve/show.html.twig` | The relevé page. Born from the prototype's `index.html`, edited here since (below) |
+| `public/app.js`, `style.css`, `fonts/` | The relevé page's script, styles and fonts: every figure is computed in the browser from the data block. Edited here (below) |
 | `public/site.css`, `admin.css` | This application's own styles: the newsletter form, the small pages, the admin |
 | `src/Newsletter/` | Subscriptions (double opt-in), signed links, mails, sending |
 | `src/Scheduler/` | Every minute: send the letters whose time has come. Every day: forget unconfirmed requests older than 7 days |
@@ -52,21 +52,26 @@ The admin (`/admin`, user `admin`) needs a hash in the environment:
 Mail goes nowhere locally (`MAILER_DSN=null://null`); the queue is consumed by
 `podman exec <container> php bin/console messenger:consume async scheduler_default`.
 
-## Design work keeps flowing from the prototype
+## The design lives here
 
-The prototype stays where the page is designed. `make sync` brings it in:
+The page was designed in the prototype and brought in by a sync script until
+16 December 2026. The two had drifted (the Sablier and Facteur block, the card
+mode), so the sync, which would have overwritten the application with the
+older design, was removed: `public/app.js`, `style.css`, `fonts/` and
+`templates/releve/show.html.twig` are edited here, and only here.
 
-- `app.js`, `style.css`, `fonts/` copied as they are, except one line of
-  `app.js`: `const D = window.OBSERVATOIRE;` becomes
-  `const D = JSON.parse(document.getElementById('donnees').textContent);`.
-  The data is a `<script type="application/json" id="donnees">` block in the
-  page: not executable, so the CSP needs neither `'unsafe-inline'` nor a nonce.
-- `index.html` turned into `templates/releve/show.html.twig`: the data block
-  instead of `data.js`, versioned asset URLs, the title and description from
+What the sync did is still how the page works:
+
+- `app.js` reads its data from a `<script type="application/json" id="donnees">`
+  block in the page (`const D = JSON.parse(document.getElementById('donnees').textContent);`),
+  not from a `data.js` setting a global: not executable, so the CSP needs
+  neither `'unsafe-inline'` nor a nonce.
+- the template has versioned asset URLs, the title and description from
   `meta.json`, the newsletter form before the footer, a privacy link in it.
 
-Every substitution is checked: if the prototype changes a line the sync relies
-on, `make sync` stops and says which.
+The prototype still measures (`probe.sh`, `mail.sh`, …), `make releve` still
+copies its results, and its `build.sh` still makes the reference data the
+parity test compares `DataBuilder` with.
 
 A new relevé: `make releve N=2 DATE=2026-10-16` copies the files and writes a
 `meta.json` whose publication time is 2099 — set the real one, commit, push.
@@ -221,8 +226,7 @@ Rollback: `git revert` of that deploy commit in k3s-stack.
 
 Every page PHP answers (errors included) gets its policy from
 `App\Security\ContentSecurityPolicy`, with a new nonce per response; the
-`<script>` tags carry it (`nonce="{{ csp_nonce() }}"`, inserted by
-`bin/sync-prototype` in the relevé template):
+`<script>` tags carry it (`nonce="{{ csp_nonce() }}"` in the relevé template):
 
     Content-Security-Policy: default-src 'none'; script-src 'nonce-…' 'strict-dynamic';
       object-src 'none'; connect-src 'self'; style-src 'self'; font-src 'self';

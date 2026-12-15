@@ -1,5 +1,5 @@
-{# What a search engine and a link preview read. Included in the relevé page by
-   bin/sync-prototype, before </head>. Absolute URLs from SITE_URL: the address
+{# What a search engine and a link preview read. Included in the relevé page
+   (show.html.twig), before </head>. Absolute URLs from SITE_URL: the address
    the public knows, whatever the proxy forwards. #}
 {% set page_url = site_url ~ (is_home ? '/' : path('releve', {number: releve.number})) %}
 {% set card = '/cards/releve-' ~ releve.number ~ '.png' %}
