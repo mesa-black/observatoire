@@ -1133,7 +1133,7 @@ window.OBSERVATOIRE = {
             "dane": false,
             "tlsa": false,
             "dnssec": false,
-            "dmarc": "quarantine",
+            "dmarc": "none",
             "spf": "-all",
             "starttls": null,
             "net": {
@@ -1338,7 +1338,7 @@ window.OBSERVATOIRE = {
             "dane": false,
             "tlsa": false,
             "dnssec": false,
-            "dmarc": "reject",
+            "dmarc": "quarantine",
             "spf": "~all",
             "starttls": null,
             "net": {
@@ -1847,7 +1847,7 @@ window.OBSERVATOIRE = {
             "dane": false,
             "tlsa": false,
             "dnssec": true,
-            "dmarc": "none",
+            "dmarc": "reject",
             "spf": "-all",
             "starttls": null,
             "net": {
@@ -4092,7 +4092,7 @@ window.OBSERVATOIRE = {
             "dane": false,
             "tlsa": false,
             "dnssec": false,
-            "dmarc": "quarantine",
+            "dmarc": "reject",
             "spf": "~all",
             "starttls": null,
             "net": {
@@ -5401,7 +5401,7 @@ window.OBSERVATOIRE = {
             "dane": false,
             "tlsa": false,
             "dnssec": true,
-            "dmarc": "none",
+            "dmarc": "reject",
             "spf": "~all",
             "starttls": null,
             "net": {
@@ -5795,7 +5795,7 @@ window.OBSERVATOIRE = {
             "dane": false,
             "tlsa": false,
             "dnssec": false,
-            "dmarc": "none",
+            "dmarc": "quarantine",
             "spf": "-all",
             "starttls": null,
             "net": {
@@ -5894,7 +5894,7 @@ window.OBSERVATOIRE = {
             "dane": false,
             "tlsa": false,
             "dnssec": false,
-            "dmarc": "reject",
+            "dmarc": "quarantine",
             "spf": "~all",
             "starttls": null,
             "net": {
@@ -6076,7 +6076,7 @@ window.OBSERVATOIRE = {
             "dane": false,
             "tlsa": false,
             "dnssec": false,
-            "dmarc": "none",
+            "dmarc": "quarantine",
             "spf": "-all",
             "starttls": null,
             "net": {
@@ -8319,7 +8319,7 @@ window.OBSERVATOIRE = {
             "dane": false,
             "tlsa": false,
             "dnssec": false,
-            "dmarc": "none",
+            "dmarc": "quarantine",
             "spf": "-all",
             "starttls": null,
             "net": {
@@ -9139,7 +9139,7 @@ window.OBSERVATOIRE = {
             "dane": false,
             "tlsa": false,
             "dnssec": true,
-            "dmarc": "none",
+            "dmarc": "reject",
             "spf": "-all",
             "starttls": null,
             "net": {}
@@ -9704,7 +9704,7 @@ window.OBSERVATOIRE = {
             "dane": false,
             "tlsa": false,
             "dnssec": false,
-            "dmarc": "none",
+            "dmarc": "quarantine",
             "spf": "-all",
             "starttls": null,
             "net": {
@@ -10079,7 +10079,7 @@ window.OBSERVATOIRE = {
             "dane": false,
             "tlsa": false,
             "dnssec": false,
-            "dmarc": "none",
+            "dmarc": "quarantine",
             "spf": "-all",
             "starttls": null,
             "net": {
