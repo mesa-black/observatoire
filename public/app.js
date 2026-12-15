@@ -73,6 +73,10 @@
 
     const dateFr = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(D.date));
     const M = D.meta || {};
+    // The sharing card's figures, set by each relevé from the very variables
+    // its chapô prints: the card (?carte, at the end) can no longer drift
+    // from the page, as relevé 3's hand-copied 31 did.
+    const carte = [];
     // The sign carries the day the relevé came out; the measures keep their own
     // date (dateFr) wherever figures are quoted.
     // A correction is mentioned on the relevés that went out with the old
@@ -264,6 +268,7 @@
             `Pour les ${withMx.length - sealedMail.length} autres, le chiffrement entre serveurs n'est que proposé : quelqu'un placé sur le trajet peut obtenir que le message arrive en clair. Pas besoin d'ordinateur quantique, c'est possible aujourd'hui. `,
             h('strong', null, `${us.length}`), ` confient leur courrier à une entreprise américaine : `, top.map(([n, c]) => `${n} ${c}`).join(', '), usBy.size > top.length ? ', entre autres' : '', '.',
         );
+        carte.push({ n: sealedMail.length, lib: `organisations sur ${withMx.length} imposent que leur courrier arrive chiffré`, accent: true });
         sources($('chapo'), `les enregistrements MX, `, h('code', null, '_mta-sts'), `, TLSA, DS, `, h('code', null, '_dmarc'), ` et SPF de chaque domaine, lus le ${dateFr} sur ses serveurs DNS faisant autorité ; la politique MTA-STS servie sur `, h('code', null, 'https://mta-sts.<domaine>/'), `. Pour vérifier : `, h('code', null, 'dig +short TXT _mta-sts.danone.com'), '.');
         // Doing it at home, for mail: Sablier measures what this relevé
         // measured (mx://), Facteur reads the reports that say when p=reject
@@ -311,6 +316,8 @@
         document.body.classList.add('releve-rencontres');
         const apps = reachable.filter(e => e.g === 'rencontres');
         const sealedApps = apps.filter(e => e.pq === 'full');
+        carte.push({ n: sealedApps.length, lib: `applis et sites de rencontre sur ${apps.length} cachetés à l'hybride`, accent: true },
+            { n: apps.length - sealedApps.length, lib: `partent encore sous pli ouvert, en classique` });
         $('chapo').append(
             `Deux jours après la Saint-Valentin, nous avons frappé à `, h('strong', null, `${apps.length} portes d'entrée`),
             ` d'applis et de sites de rencontre utilisés en France. `,
@@ -328,6 +335,8 @@
         const eggs = hunted.flatMap(e => e.tiers);
         const dark = eggs.filter(t => t.pq !== 'full');
         const betrayed = hunted.filter(e => e.pq === 'full' && e.tiers.some(t => t.pq !== 'full'));
+        carte.push({ n: eggs.length, lib: `œufs cachés dans ${hunted.length} pages d'accueil sur ${read.length}` },
+            { n: dark.length, lib: `en chocolat noir : sans emballage hybride`, accent: true });
         $('chapo').append(
             `Une page d'accueil, c'est une porte d'entrée… et des œufs cachés dans l'herbe : les scripts tiers, chacun une connexion TLS vers le serveur d'un autre, sous la clé d'un autre. `,
             `Sur ${read.length} pages d'accueil lues, ${hunted.length} en cachent : `, h('strong', null, `${eggs.length} œufs`), `, venus de `,
@@ -345,6 +354,8 @@
         const viaCdn = sealed.filter(e => e.cle?.kind === 'cdn');
         const ownKey = keyed.filter(e => e.cle.kind === 'propre');
         const moves = keyMoves();
+        carte.push({ n: sealed.length, lib: `portes d'entrée sur ${keyed.length} parlent l'hybride post-quantique`, accent: true },
+            { n: `${ownKey.filter(e => e.pq === 'full').length} sur ${ownKey.length}`, lib: `chez celles qui tiennent elles-mêmes leur clé` });
         $('chapo').append(
             `Sur `, h('strong', null, `${keyed.length} portes d'entrée françaises`), `, `, h('strong', null, sealed.length), ` parlent l'hybride post-quantique. `,
             h('strong', null, viaCdn.length), ` d'entre elles le doivent à leur CDN, qui l'a activé pour tous ses clients sans qu'elles aient rien demandé. `,
@@ -2023,6 +2034,7 @@
             for (const e of hyb) { const n = mailHolder(e)?.name || 'inconnu'; by.set(n, (by.get(n) || 0) + 1); }
             const holders = [...by].sort((a, b) => b[1] - a[1]).map(([n, c]) => `${c} chez ${n}`).join(', ');
             const hybFr = hyb.filter(e => mailHolder(e)?.cc === 'FR').length;
+            carte.push({ n: hyb.length, lib: `le reçoivent sur un serveur post-quantique : ${hybFr === 0 ? 'aucune' : hybFr === 1 ? 'une seule' : hybFr} en France` });
             sec.querySelector('.tri-note').replaceChildren(
                 h('b', null, `Et le Q-Day ? `),
                 `${hyb.length} organisations sur ${measuredTls.length} reçoivent leur courrier sur un serveur qui accepte l'hybride post-quantique (mesuré depuis le serveur de l'observatoire, port 25) : ${holders}. `,
@@ -2438,5 +2450,31 @@
                 keep.map(p => h('li', { class: 'tient' }, egg(62, 'or', p.name), h('span', null, p.name))),
                 h('li', { class: 'separe', 'aria-hidden': 'true' }),
                 dark.map(p => h('li', null, egg(62, 'fendu'), h('span', null, p.orgs.map(e => e.name).join(', ')))))));
+    }
+
+    // ------------------------------------------------------------ the sharing card
+    // ?carte turns the page into its 1200×630 card, drawn from the figures the
+    // relevé set above (carte), and photographed by bin/carte. The object on the
+    // left is the relevé's own: a letter, a key tag, a love letter, an egg.
+    if (new URLSearchParams(location.search).has('carte') && carte.length) {
+        const focus = M.focus || 'portes';
+        const deco = {
+            courriel: [h('span', { class: 'c-timbre' }, 'ML-', h('br'), 'KEM'), h('span', { class: 'c-cachet' }, 'STS')],
+            cle: [h('span', { class: 'c-anneau' })],
+            rencontres: [h('span', { class: 'c-coeur' }, '♥')],
+            oeufs: [h('span', { class: 'c-ruban' })],
+        }[focus] || [];
+        document.documentElement.classList.add('carte-mode');
+        document.body.replaceChildren(h('div', { class: `carte carte-${focus}` },
+            h('div', { class: 'c-objet' },
+                h('span', { class: 'c-haut' }, 'Observatoire'),
+                h('span', { class: 'c-nom' }, 'Post-quantique'),
+                h('span', { class: 'c-bas' }, `Relevé n° ${M.number || 1} · ${pubFr}`),
+                deco),
+            h('div', { class: 'c-droite' },
+                h('h1', null, ...(M.title ? [M.title[0], h('br'), h('em', null, M.title[1])] : ['Observatoire'])),
+                h('div', { class: 'c-chiffres' }, carte.slice(0, 2).map(c =>
+                    h('div', null, h('div', { class: `c-n${c.accent ? ' accent' : ''}` }, String(c.n)), h('div', { class: 'c-lib' }, c.lib))))),
+            h('p', { class: 'c-pied' }, h('b', null, 'observatoire.mesa.black'), ` · relevé n° ${M.number || 1}`)));
     }
 })();

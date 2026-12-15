@@ -219,3 +219,61 @@ a[href^="https://stellar.mesa.black"]:hover { color: var(--vif); }
     :root:not([data-theme="light"])[data-fond="carte"] body::before { opacity: .17; }
 }
 :root[data-theme="dark"][data-fond="carte"] body::before { opacity: .17; }
+
+/* ------------------------------------------------------------ the sharing card (?carte)
+   The page turned into its 1200×630 card by app.js, then photographed by
+   bin/carte. Light only: a card is an image, it has no dark mode. */
+.carte-mode, .carte-mode body { width: 1200px; height: 630px; margin: 0; padding: 0; overflow: hidden; color-scheme: light; }
+.carte-mode body::before { display: none; }
+.carte { position: relative; width: 1200px; height: 630px; overflow: hidden; font-family: var(--sans); color: #2b1a08; }
+.c-objet { position: absolute; left: 60px; top: 150px; width: 430px; height: 300px; padding: 34px 30px; transform: rotate(-3deg); }
+.c-haut { display: block; font: 500 15px/1 var(--mono); letter-spacing: .28em; text-transform: uppercase; }
+.c-nom { display: block; margin: 14px 0 16px; font: 400 54px/.95 var(--serif); white-space: nowrap; }
+.c-bas { display: block; font: 500 16px/1 var(--mono); }
+.c-droite { position: absolute; left: 545px; top: 64px; right: 50px; }
+.carte h1 { margin: 0; font: 400 66px/.98 var(--serif); hyphens: manual; }
+/* A long second line keeps to one: smaller, not broken. */
+.carte-rencontres h1, .carte-oeufs h1 { font-size: 54px; }
+.carte h1 em { white-space: nowrap; }
+.c-chiffres { display: flex; gap: 36px; margin-top: 38px; }
+.c-chiffres > div { flex: 1; }
+.c-n { font: 400 74px/1 var(--serif); }
+.c-lib { margin-top: 6px; font: 500 16px/1.3 var(--mono); max-width: 270px; }
+.c-pied { position: absolute; left: 545px; bottom: 48px; margin: 0; font: 500 17px/1 var(--mono); }
+
+/* Relevé 3: a letter on kraft paper, stamped and sealed. */
+.carte-courriel { background: repeating-linear-gradient(90deg, rgba(90,60,20,.05) 0 2px, transparent 2px 5px), radial-gradient(circle at 30% 35%, #e3cfa8, #c9ad7e 75%); }
+.carte-courriel .c-objet { border-radius: 4px; background: #fffcf4; box-shadow: 0 0 0 1px rgba(60,35,10,.35), 0 4px 0 rgba(40,22,5,.3), 0 24px 40px -18px rgba(40,22,5,.7); }
+.carte-courriel .c-haut, .carte-courriel .c-bas, .carte-courriel .c-pied { color: #6b5232; }
+.carte-courriel .c-timbre { position: absolute; top: 22px; right: 22px; width: 64px; height: 76px; display: grid; place-items: center; text-align: center; background: #fff; box-shadow: inset 0 0 0 3px #e9dfc8, 0 0 0 1px #c9b48c; color: #2e4a55; font: 800 11px/1.1 var(--sans); }
+.carte-courriel .c-cachet { position: absolute; right: 34px; bottom: 30px; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; transform: rotate(-12deg); background: radial-gradient(circle at 35% 30%, #c2392b, #8f1d14 60%, #5e0f09); color: #f3c9c2; font: 800 15px/1 var(--mono); letter-spacing: .08em; box-shadow: 0 0 0 4px rgba(143,29,20,.35), 0 4px 8px rgba(0,0,0,.35); }
+.carte-courriel em, .carte-courriel .c-n.accent { color: #8f1d14; }
+.carte-courriel .c-lib { color: #5a4020; }
+
+/* Relevé 4: a brass key tag, its ring through the hole. */
+.carte-cle { background: radial-gradient(circle at 25% 40%, #f6f1e6, #e4dccb 80%); }
+.carte-cle .c-objet { padding-left: 92px; border-radius: 16px 60px 60px 16px; background: linear-gradient(135deg, #e2c27a, #b8913f 55%, #8c6a26); color: #2b1d05; box-shadow: inset 0 0 0 3px rgba(255,240,200,.45), 0 24px 40px -18px rgba(40,25,5,.7); }
+.carte-cle .c-nom { font-size: 50px; }
+.carte-cle .c-haut, .carte-cle .c-bas { color: #3d2a08; }
+.carte-cle .c-anneau { position: absolute; left: 26px; top: 50%; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; background: #e4dccb; box-shadow: inset 0 2px 4px rgba(0,0,0,.45), 0 0 0 3px rgba(255,240,200,.5); }
+.carte-cle .c-anneau::after { content: ""; position: absolute; left: -46px; top: -38px; width: 92px; height: 92px; border-radius: 50%; border: 7px solid #8d9399; border-right-color: transparent; transform: rotate(-30deg); }
+.carte-cle em, .carte-cle .c-n.accent { color: #2e4a55; }
+.carte-cle .c-lib, .carte-cle .c-pied { color: #5b5346; }
+
+/* Relevé 5: a love letter, sealed with a heart. */
+.carte-rencontres { background: radial-gradient(circle at 30% 35%, #fbe9e7, #efc9c4 80%); }
+.carte-rencontres .c-objet { border-radius: 4px; background: #fffaf7; box-shadow: 0 0 0 1px rgba(120,40,40,.3), 0 24px 40px -18px rgba(90,20,20,.55); }
+.carte-rencontres .c-objet::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, transparent 49.6%, rgba(150,60,60,.18) 50%, transparent 50.6%), linear-gradient(20deg, transparent 49.6%, rgba(150,60,60,.18) 50%, transparent 50.6%); pointer-events: none; }
+.carte-rencontres .c-haut, .carte-rencontres .c-bas, .carte-rencontres .c-pied { color: #7a3b3b; }
+.carte-rencontres .c-coeur { position: absolute; right: 34px; bottom: 30px; width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; transform: rotate(-10deg); background: radial-gradient(circle at 35% 30%, #d94a5a, #a3172d 60%, #6d0c1c); color: #f8d3d8; font: 400 36px/1 var(--serif); box-shadow: 0 0 0 4px rgba(163,23,45,.3), 0 4px 8px rgba(0,0,0,.3); }
+.carte-rencontres em, .carte-rencontres .c-n.accent { color: #a3172d; }
+.carte-rencontres .c-lib { color: #6b3a3a; }
+
+/* Relevé 6: a chocolate egg, its golden ribbon. */
+.carte-oeufs { background: radial-gradient(circle at 28% 45%, #f2f1df, #dfe3c4 80%); }
+.carte-oeufs .c-objet { top: 105px; left: 95px; width: 360px; height: 420px; padding: 105px 34px 0; text-align: center; border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; background: radial-gradient(circle at 35% 28%, #8a5a3c, #5b3520 55%, #3a2013); color: #f6e7d6; box-shadow: inset -14px -18px 30px rgba(0,0,0,.35), 0 24px 40px -18px rgba(40,25,5,.7); }
+.carte-oeufs .c-nom { font-size: 46px; }
+.carte-oeufs .c-bas { font-size: 14px; }
+.carte-oeufs .c-ruban { position: absolute; left: 0; right: 0; top: 64%; height: 34px; background: linear-gradient(180deg, #f1d27a, #c99a2e); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+.carte-oeufs em, .carte-oeufs .c-n.accent { color: #5b3520; }
+.carte-oeufs .c-lib, .carte-oeufs .c-pied { color: #4f5536; }

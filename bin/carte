@@ -1,0 +1,21 @@
+#!/bin/sh
+# Photographs a relevé's sharing card: the page itself in its ?carte mode,
+# whose figures are the ones its chapô prints, so the card cannot drift from
+# the relevé. Takes the relevé's preview link (make console CMD="app:apercu N"
+# against a running `make run`, or the server's) and writes
+# public/cards/releve-N.png.
+#
+#   sh bin/carte http://localhost:8080/apercu/4/0123456789abcdef01234567
+#
+# Firefox in headless mode, a throwaway profile each time: a cached page or
+# stylesheet must not end up in the picture. FIREFOX names the binary.
+set -eu
+url=$1
+n=$(printf '%s' "$url" | sed -n 's#.*/apercu/\([1-9][0-9]*\)/[0-9a-f]\{24\}$#\1#p')
+[ -n "$n" ] || { echo "usage: $0 PREVIEW-URL (…/apercu/N/TOKEN)" >&2; exit 1; }
+firefox=${FIREFOX:-firefox}
+here=$(cd "$(dirname "$0")/.." && pwd)
+profile=$(mktemp -d); trap 'rm -rf "$profile"' EXIT
+out=$here/public/cards/releve-$n.png
+"$firefox" --headless --no-remote --profile "$profile" --window-size=1200,630 --screenshot "$out" "$url?carte" >/dev/null 2>&1
+echo "$out"
