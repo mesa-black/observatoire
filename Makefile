@@ -115,3 +115,10 @@ anchor:
 	@for proof in releves/*/seal.ots; do \
 		[ -f "$$proof" ] || continue; echo "  $$proof"; $(SABLIER) anchor "$$proof" --lang=fr || exit 1; \
 	 done
+
+# The site's declaration in the format of draft-nadaud-crypto-declaration: the
+# decisions of sablier.json for observatoire.mesa.black, signed in full by both halves of the
+# repository's key, served at /.well-known/crypto-declaration.json. It prints
+# the TXT record that binds the key to the domain, at _crypto-declaration.
+declaration: ## Write /.well-known/crypto-declaration.json and print its DNS record
+	@$(SABLIER) publish-declaration sablier.json --host=observatoire.mesa.black --sign=$(KEY_IN) --out=. --lang=fr
