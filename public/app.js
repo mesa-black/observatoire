@@ -265,6 +265,24 @@
             h('strong', null, `${us.length}`), ` confient leur courrier à une entreprise américaine : `, top.map(([n, c]) => `${n} ${c}`).join(', '), usBy.size > top.length ? ', entre autres' : '', '.',
         );
         sources($('chapo'), `les enregistrements MX, `, h('code', null, '_mta-sts'), `, TLSA, DS, `, h('code', null, '_dmarc'), ` et SPF de chaque domaine, lus le ${dateFr} sur ses serveurs DNS faisant autorité ; la politique MTA-STS servie sur `, h('code', null, 'https://mta-sts.<domaine>/'), `. Pour vérifier : `, h('code', null, 'dig +short TXT _mta-sts.danone.com'), '.');
+        // Doing it at home, for mail: Sablier measures what this relevé
+        // measured (mx://), Facteur reads the reports that say when p=reject
+        // and enforce are safe.
+        const out = (href, text) => h('a', { class: 'bouton', href, target: '_blank', rel: 'noopener' }, text, ' ', h('span', { 'aria-hidden': 'true' }, '→'));
+        document.querySelector('.plaque.sablier').replaceChildren(
+            h('div', null,
+                h('p', { class: 'sur' }, 'Avec Sablier et Facteur'),
+                h('h2', { id: 'sablier-titre' }, 'Faites le relevé chez vous.'),
+                h('p', null, h('b', null, 'Sablier'), ` mesure votre courrier comme nous l'avons mesuré : serveurs de réception, hybride post-quantique sur le port 25, MTA-STS, DANE, DMARC.`),
+                h('p', null, h('b', null, 'Facteur'), ` lit, sur votre machine, les rapports DMARC et TLS-RPT que les autres messageries vous envoient, et vous dit si vous pouvez passer en `, h('code', null, 'p=reject'), ` et MTA-STS en `, h('code', null, 'enforce'), ` sans perdre de courrier.`),
+                h('p', { id: 'sablier-sonde' }, `Ce relevé a été fait avec des sondes écrites pour l'occasion : OpenSSL 3.5 pour les serveurs de courrier, les serveurs DNS faisant autorité pour les règles. Sablier sait aujourd'hui faire la même mesure.`),
+            ),
+            h('div', null,
+                h('pre', null, h('code', null, 'git clone https://github.com/mesa-black/sablier\ncd sablier\nmake probe HOST=mx://votre-domaine.fr')),
+                h('pre', null, h('code', null, 'facteur ~/Téléchargements/*.xml.gz')),
+                h('p', { class: 'boutons' }, out('https://github.com/mesa-black/sablier', 'Sablier sur GitHub'), out('https://facteur.mesa.black/', 'Facteur')),
+            ),
+        );
     } else if (M.focus === 'ia') {
         // Relevé 2 is its own page: the near horizon first, and none of relevé
         // 1's blocks (see the vision, at the end).

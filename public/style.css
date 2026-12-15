@@ -416,6 +416,11 @@ body.les-leurs .mur .cdn { opacity: .2; filter: grayscale(1); }
     text-decoration: none;
 }
 .bouton:hover { background: var(--p-perime); }
+/* Two tools, two links of one width, under their commands. */
+.sablier .boutons { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .6rem; margin: 0; }
+.sablier .boutons .bouton { justify-content: space-between; padding: .6rem 1rem; white-space: nowrap; text-align: left; }
+.sablier p code { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .3); color: #fff; }
+.sablier pre code { background: none; border: 0; padding: 0; color: inherit; font: inherit; }
 
 /* ------------------------------------------------------------ method */
 .methode { margin-top: 4.5rem; padding-top: 2.2rem; border-top: 1px solid var(--filet); }
