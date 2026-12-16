@@ -167,9 +167,11 @@ jobs:
         env:
           DIGEST: ${{ steps.observatoire.outputs.digest }}
         run: |
-          docker run --rm aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+          # Dated exceptions, each with why: .trivyignore.yaml.
+          docker run --rm -v "$PWD/.trivyignore.yaml:/trivyignore.yaml:ro" \
+            aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
             image "ghcr.io/mesa-black/observatoire@$DIGEST" --platform linux/amd64 --scanners vuln \
-            --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 \
+            --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --ignorefile /trivyignore.yaml \
             --skip-version-check --disable-telemetry
       -
         # A signed statement beside the image: this digest was built by this
