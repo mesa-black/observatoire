@@ -277,3 +277,32 @@ a[href^="https://stellar.mesa.black"]:hover { color: var(--vif); }
 .carte-mode .vignette-oeufs .c-ruban { position: absolute; left: 0; right: 0; top: 64%; height: 34px; background: linear-gradient(180deg, #f1d27a, #c99a2e); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
 .carte-mode .vignette-oeufs em, .carte-mode .vignette-oeufs .c-n.accent { color: #5b3520; }
 .carte-mode .vignette-oeufs .c-lib, .carte-mode .vignette-oeufs .c-pied { color: #4f5536; }
+
+/* « Testez votre domaine » (/tester): the form, then the same verdicts as a
+   relevé, sealed in slate, exposed in ochre. No script. */
+.tester h1 em { font-style: italic; color: var(--vif); }
+.tester-form label { display: block; margin-bottom: .4rem; font: 500 .8rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--doux); }
+.tester-form div { display: flex; gap: .5rem; }
+.tester-form input { flex: 1; min-width: 0; padding: .7rem .9rem; font: 1rem var(--mono); color: var(--encre); background: var(--papier); border: 1px solid var(--filet); border-radius: 8px; }
+.tester-form input:focus-visible { outline: 2px solid var(--lien); outline-offset: 1px; }
+.tester-form button { padding: .7rem 1.2rem; font: 500 .9rem var(--sans); color: var(--papier); background: var(--encre); border: 0; border-radius: 8px; cursor: pointer; }
+.tester-note { margin: .5rem 0 0; font-size: .85rem; color: var(--pale); }
+.tester-erreur { padding: .8rem 1rem; border-left: 3px solid var(--vif); background: var(--creme); }
+.tester-resultat { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--filet); }
+.tester-resultat h2 { font-family: var(--mono); font-size: 1.3rem; overflow-wrap: anywhere; }
+.tester-resultat h3 { margin: 2rem 0 .6rem; font: 400 1.35rem/1.2 var(--serif); }
+.tester-quand { margin: 0; font-size: .85rem; color: var(--pale); }
+.verdict { margin: 0 0 1rem; padding: .8rem 1rem; border-radius: 8px; border-left: 4px solid; background: var(--creme); }
+.verdict.oui { border-color: var(--p-scelle); }
+.verdict.non { border-color: var(--p-expose); }
+.verdict.rien { border-color: var(--pale); color: var(--doux); }
+.tester-faits { display: grid; grid-template-columns: max-content 1fr; gap: .45rem 1rem; margin: 0; font-size: .95rem; }
+.tester-faits dt { font: 500 .78rem/1.6 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--doux); }
+.tester-faits dd { margin: 0; overflow-wrap: anywhere; }
+.tester .attention { color: var(--vif); }
+.tester-ensuite, .tester-garde p { color: var(--doux); font-size: .95rem; }
+.tester-garde { margin-top: 3rem; }
+@media (max-width: 40rem) {
+    .tester-faits { grid-template-columns: 1fr; gap: .1rem; }
+    .tester-faits dd { margin-bottom: .6rem; }
+}

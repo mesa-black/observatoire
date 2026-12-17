@@ -1,0 +1,97 @@
+{% extends 'layout.html.twig' %}
+{% block title %}Testez votre domaine{% endblock %}
+{# Meant to be found, like the course. #}
+{% block robots %}{% endblock %}
+{% block head %}
+<meta name="description" content="Votre site parle-t-il l'hybride post-quantique ? Votre courrier voyage-t-il en lettre scellée ? Les mesures d'un relevé de l'Observatoire, pour votre domaine.">
+<link rel="canonical" href="{{ site_url ~ path('tester') }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{% endblock %}
+{% block main_class %}court tester{% endblock %}
+{% block body %}
+    <h1>Testez <em>votre domaine</em></h1>
+    <p class="chapo-cours">Les mesures d'un relevé, pour un seul domaine : votre porte d'entrée parle-t-elle l'hybride post-quantique, et votre courrier voyage-t-il en lettre scellée ou en carte postale ?</p>
+
+    <form class="tester-form" method="get" action="{{ path('tester') }}" role="search">
+        <label for="domaine">Nom de domaine</label>
+        <div>
+            <input type="text" id="domaine" name="domaine" value="{{ asked }}" placeholder="exemple.fr" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" required maxlength="253">
+            <button type="submit">Mesurer</button>
+        </div>
+        <p class="tester-note">Une mesure prend jusqu'à une minute. Le résultat d'un domaine est gardé un jour : le redemander ne le remesure pas.</p>
+    </form>
+
+    {% if error %}
+        <p class="tester-erreur" role="alert">{{ error }}</p>
+    {% endif %}
+
+    {% if result %}
+        {% set d = result.porte %}
+        {% set m = result.courrier %}
+        <section class="tester-resultat" aria-labelledby="resultat-titre">
+            <h2 id="resultat-titre">{{ result.domaine }}</h2>
+            <p class="tester-quand">Mesuré le {{ result.mesure|date('d/m/Y à H:i', 'Europe/Paris') }} (heure de Paris), depuis le serveur de l'Observatoire.</p>
+
+            <h3>La porte d'entrée{% if result.hote != result.domaine %} · {{ result.hote }}{% endif %}</h3>
+            {% if not d.joignable %}
+                <p class="verdict rien">Aucune porte HTTPS ne répond, ni sur {{ result.domaine }}, ni sur www.{{ result.domaine }}.</p>
+            {% else %}
+                {% if d.hybride %}
+                    <p class="verdict oui"><b>Hybride post-quantique : oui.</b> La porte accepte X25519MLKEM768 : ce qui y passe aujourd'hui restera illisible le jour du Q-Day, même enregistré.</p>
+                {% else %}
+                    <p class="verdict non"><b>Hybride post-quantique : non.</b> La porte ne négocie que l'échange de clés classique{% if d.groupe %} ({{ d.groupe }}){% endif %} : ce qu'on y enregistre aujourd'hui pourra être lu le jour du Q-Day.</p>
+                {% endif %}
+                <dl class="tester-faits">
+                    <dt>Versions de TLS</dt>
+                    <dd>{{ d.tls|default([])|map(v => 'TLS ' ~ v)|join(', ') }}{% if '1.0' in d.tls|default([]) or '1.1' in d.tls|default([]) %} <span class="attention">· TLS 1.0 et 1.1 sont retirés depuis 2021 (RFC 8996)</span>{% endif %}</dd>
+                    {% if d.certificat %}
+                        <dt>Certificat</dt>
+                        <dd>{{ d.certificat.cle }}, émis par {{ d.certificat.emetteur }}, valable jusqu'au {{ d.certificat.jusqu|date('d/m/Y') }} ({{ d.certificat.jours }} jours){% if not d.certificat.valide %} <span class="attention">· refusé par un navigateur</span>{% endif %}. Signé en classique, comme tous les certificats publics aujourd'hui : ça n'engage pas les secrets échangés, seulement l'identité, et ça peut attendre.</dd>
+                    {% endif %}
+                    <dt>HSTS</dt>
+                    <dd>{% if d.hsts %}oui ({{ d.hsts }}){% else %}<span class="attention">non</span> : un premier visiteur peut être détourné vers HTTP{% endif %}</dd>
+                    {% if d.reseau and d.reseau.asn %}
+                        <dt>Qui répond</dt>
+                        <dd>{{ d.reseau.nom }} (AS{{ d.reseau.asn }}{% if d.reseau.pays %}, {{ d.reseau.pays }}{% endif %}), à l'adresse {{ d.reseau.ip }}. Si c'est un CDN, l'hybride est souvent le sien, activé pour tous ses clients.</dd>
+                    {% endif %}
+                </dl>
+            {% endif %}
+
+            <h3>Le courrier</h3>
+            {% if m.mx is empty %}
+                <p class="verdict rien">Ce domaine ne déclare aucun serveur de courrier (MX).</p>
+            {% else %}
+                {% set impose = m.mtasts == 'enforce' or m.dane %}
+                {% if impose %}
+                    <p class="verdict oui"><b>Lettre scellée.</b> Le domaine impose que son courrier arrive chiffré ({{ m.mtasts == 'enforce' ? 'MTA-STS en mode enforce' : '' }}{{ m.mtasts == 'enforce' and m.dane ? ' et ' : '' }}{{ m.dane ? 'DANE, signé par DNSSEC' : '' }}).</p>
+                {% else %}
+                    <p class="verdict non"><b>Carte postale.</b> Rien n'impose que le courrier arrive chiffré : le chiffrement est proposé, et quelqu'un sur le chemin peut le retirer{% if m.mtasts == 'testing' %} (MTA-STS est publié, mais en mode testing){% endif %}.</p>
+                {% endif %}
+                <dl class="tester-faits">
+                    <dt>Serveurs</dt>
+                    <dd>{{ m.mx|join(', ') }}</dd>
+                    <dt>MTA-STS</dt>
+                    <dd>{{ m.mtasts ?: 'aucune politique' }}{{ m.tlsrpt ? ' · rapports TLS (TLS-RPT) demandés' : '' }}</dd>
+                    <dt>DNSSEC, DANE</dt>
+                    <dd>{{ m.dnssec ? 'zone signée' : 'zone non signée' }} · {{ m.dane ? 'DANE publié' : 'pas de DANE' }}</dd>
+                    <dt>DMARC</dt>
+                    <dd>
+                        {%- if m.dmarc == 'reject' %}reject : le courrier usurpé est refusé
+                        {%- elseif m.dmarc == 'quarantine' %}quarantine : le courrier usurpé part en indésirables
+                        {%- elseif m.dmarc == 'none' %}<span class="attention">none</span> : le courrier usurpé est livré
+                        {%- elseif m.dmarc == 'plusieurs' %}<span class="attention">deux enregistrements</span> : pour la RFC 7489, c'est comme aucun
+                        {%- else %}<span class="attention">aucun</span> : n'importe qui peut écrire en votre nom{% endif %}</dd>
+                    <dt>SPF</dt>
+                    <dd>{{ m.spf ?: 'aucun' }}</dd>
+                </dl>
+            {% endif %}
+
+            <p class="tester-ensuite">Le passage du courrier en post-quantique, entre serveurs (port 25), ne se mesure pas ici. Pour aller plus loin, <a href="{{ path('course') }}">comprendre ce que veulent dire ces mesures</a>, ou en parler avec nous : <a href="https://mesa.black/services/" target="_blank" rel="noopener">BlackMesa</a>.</p>
+        </section>
+    {% endif %}
+
+    <section class="tester-garde">
+        <h2>Ce qui est gardé</h2>
+        <p>Le domaine demandé et son résultat, un jour, pour ne pas le remesurer ; votre adresse IP, une heure, seulement pour compter vos demandes (dix par heure). Rien d'autre, rien de publié. Les noms à mesurer sont résolus par le résolveur de Cloudflare (1.1.1.1), qui valide DNSSEC.</p>
+    </section>
+{% endblock %}

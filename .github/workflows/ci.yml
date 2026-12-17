@@ -119,6 +119,7 @@ jobs:
     outputs:
       observatoire: ${{ steps.observatoire.outputs.digest }}
       handshake: ${{ steps.handshake.outputs.digest }}
+      sonde: ${{ steps.sonde.outputs.digest }}
     steps:
       -
         name: Checkout
@@ -310,6 +311,90 @@ jobs:
           subject-digest: ${{ steps.handshake.outputs.digest }}
           push-to-registry: true
 
+      -
+        # sonde (devops/sonde): measures one domain on demand for the page
+        # /tester. Its own image, same commit tag; its tests run inside the
+        # build.
+        name: Build and push sonde
+        id: sonde
+        uses: docker/build-push-action@v7
+        with:
+          context: devops/sonde
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ghcr.io/mesa-black/sonde:${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.description=sonde, one domain measured as a relevé measures 115
+          cache-from: type=gha,scope=sonde
+          cache-to: type=gha,mode=max,scope=sonde
+      -
+        # HIGH or CRITICAL, with a fix published: the job stops here, before
+        # the attestation, so this digest is never deployed. A vulnerability
+        # nobody has fixed yet does not block (there is nothing to rebuild
+        # with); K3S Stack's weekly scan keeps reading what runs. The amd64
+        # variant, the one the server runs. Trivy pinned by digest.
+        name: Known vulnerabilities with a fix in sonde
+        env:
+          DIGEST: ${{ steps.sonde.outputs.digest }}
+        run: |
+          docker run --rm aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            image "ghcr.io/mesa-black/sonde@$DIGEST" --platform linux/amd64 --scanners vuln \
+            --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 \
+            --skip-version-check --disable-telemetry
+      -
+        # A signed statement beside the image: this digest was built by this
+        # workflow, from this commit of this repository (SLSA build
+        # provenance, in-toto). Signed through Sigstore with the run's own
+        # identity, so there is no key to keep or lose. Anybody checks it:
+        # gh attestation verify oci://ghcr.io/mesa-black/sonde@sha256:… --owner mesa-black
+        name: Attest the build's provenance of sonde
+        id: attest-sonde
+        # Sigstore's transparency log answers 500 now and then, sometimes for
+        # minutes (2026-12-11): a failure here gets a second try two minutes
+        # later, then a last one five minutes after that. Each try is capped,
+        # so a hung log cannot hold the runner.
+        continue-on-error: true
+        timeout-minutes: 3
+        uses: actions/attest@v4
+        with:
+          subject-name: ghcr.io/mesa-black/sonde
+          subject-digest: ${{ steps.sonde.outputs.digest }}
+          push-to-registry: true
+      -
+        name: Wait before the second try of sonde
+        if: steps.attest-sonde.outcome == 'failure'
+        run: sleep 120
+      -
+        # The same statement again.
+        name: Attest the build's provenance of sonde (second try)
+        id: attest-sonde-again
+        if: steps.attest-sonde.outcome == 'failure'
+        continue-on-error: true
+        timeout-minutes: 3
+        uses: actions/attest@v4
+        with:
+          subject-name: ghcr.io/mesa-black/sonde
+          subject-digest: ${{ steps.sonde.outputs.digest }}
+          push-to-registry: true
+      -
+        name: Wait before the last try of sonde
+        if: steps.attest-sonde-again.outcome == 'failure'
+        run: sleep 300
+      -
+        # The barrier: no bypass. A third failure stops the job, and the
+        # digest, pushed but unattested, is never deployed; the deploy job
+        # checks the attestation again anyway. The next push, or a rerun,
+        # tries afresh.
+        name: Attest the build's provenance of sonde (last try)
+        if: steps.attest-sonde-again.outcome == 'failure'
+        timeout-minutes: 3
+        uses: actions/attest@v4
+        with:
+          subject-name: ghcr.io/mesa-black/sonde
+          subject-digest: ${{ steps.sonde.outputs.digest }}
+          push-to-registry: true
   # GitOps, exactly as the blog: one line changed in k3s-stack, Argo CD does
   # the rest. Rollback = git revert of that commit.
   deploy:
@@ -333,12 +418,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OBSERVATOIRE_DIGEST: ${{ needs.image.outputs.observatoire }}
           HANDSHAKE_DIGEST: ${{ needs.image.outputs.handshake }}
+          SONDE_DIGEST: ${{ needs.image.outputs.sonde }}
         run: |
           gh attestation verify "oci://ghcr.io/mesa-black/observatoire@$OBSERVATOIRE_DIGEST" \
             --repo "$GITHUB_REPOSITORY" \
             --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/ci.yml" \
             --source-ref refs/heads/main
           gh attestation verify "oci://ghcr.io/mesa-black/handshake@$HANDSHAKE_DIGEST" \
+            --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/ci.yml" \
+            --source-ref refs/heads/main
+          gh attestation verify "oci://ghcr.io/mesa-black/sonde@$SONDE_DIGEST" \
             --repo "$GITHUB_REPOSITORY" \
             --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/ci.yml" \
             --source-ref refs/heads/main
@@ -360,6 +450,7 @@ jobs:
         env:
           OBSERVATOIRE_DIGEST: ${{ needs.image.outputs.observatoire }}
           HANDSHAKE_DIGEST: ${{ needs.image.outputs.handshake }}
+          SONDE_DIGEST: ${{ needs.image.outputs.sonde }}
         run: |
           pin() {
             case "$2" in sha256:*) ;; *) echo "no digest for $1" >&2; exit 1 ;; esac
@@ -368,6 +459,7 @@ jobs:
           }
           pin observatoire "$OBSERVATOIRE_DIGEST"
           pin handshake "$HANDSHAKE_DIGEST"
+          pin sonde "$SONDE_DIGEST"
           git diff --stat
       -
         name: Commit and push
