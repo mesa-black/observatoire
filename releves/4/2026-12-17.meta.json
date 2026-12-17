@@ -1,12 +1,118 @@
 {
-    "number": 4,
-    "focus": "cle",
-    "draft": true,
-    "kicker": "Relevé n° 4 · qui tient la clé · brouillon sur la mesure du 17 décembre",
-    "title": [
-        "Qui tient la clé",
-        "de la porte d'entrée ?"
-    ],
-    "published": "2027-01-16",
-    "depuis": 1
+  "number": 4,
+  "focus": "cle",
+  "draft": true,
+  "kicker": "Relevé n° 4 · qui tient la clé · brouillon sur la mesure du 17 décembre",
+  "title": [
+    "Qui tient la clé",
+    "de la porte d'entrée ?"
+  ],
+  "published": "2027-01-16",
+  "depuis": 1,
+  "autres": {
+    "ia": {
+      "releve": 2,
+      "date": "2026-11-02",
+      "sur": 115,
+      "avant": 40,
+      "maintenant": 43,
+      "portes": [
+        {
+          "host": "www.carrefour.com",
+          "ouvert": [
+            "openai"
+          ],
+          "ferme": []
+        },
+        {
+          "host": "www.danone.com",
+          "ouvert": [
+            "anthropic"
+          ],
+          "ferme": []
+        },
+        {
+          "host": "www.axa.com",
+          "ouvert": [
+            "openai"
+          ],
+          "ferme": []
+        },
+        {
+          "host": "www.loreal.com",
+          "ouvert": [
+            "openai"
+          ],
+          "ferme": []
+        },
+        {
+          "host": "www.francetravail.fr",
+          "ouvert": [
+            "mistral"
+          ],
+          "ferme": []
+        }
+      ]
+    },
+    "hf": {
+      "avant": 28,
+      "maintenant": 28,
+      "modeles": [
+        {
+          "host": "www.orange.com",
+          "avant": 12,
+          "maintenant": 19
+        },
+        {
+          "host": "www.thalesgroup.com",
+          "avant": 0,
+          "maintenant": 2
+        }
+      ]
+    },
+    "courriel": {
+      "releve": 3,
+      "date": "2026-12-08",
+      "impose": {
+        "avant": 3,
+        "maintenant": 3
+      },
+      "reject": {
+        "avant": 63,
+        "maintenant": 64
+      },
+      "portes": [
+        {
+          "host": "alan.com",
+          "changes": [
+            {
+              "quoi": "DNSSEC",
+              "avant": true,
+              "maintenant": false
+            }
+          ]
+        },
+        {
+          "host": "www.education.gouv.fr",
+          "changes": [
+            {
+              "quoi": "DMARC",
+              "avant": null,
+              "maintenant": "none"
+            }
+          ]
+        },
+        {
+          "host": "www.labanquepostale.fr",
+          "changes": [
+            {
+              "quoi": "DMARC",
+              "avant": "quarantine",
+              "maintenant": "reject"
+            }
+          ]
+        }
+      ]
+    }
+  }
 }

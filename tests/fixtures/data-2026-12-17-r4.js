@@ -10,7 +10,113 @@ window.OBSERVATOIRE = {
       "de la porte d'entrée ?"
     ],
     "published": "2027-01-16",
-    "depuis": 1
+    "depuis": 1,
+    "autres": {
+      "ia": {
+        "releve": 2,
+        "date": "2026-11-02",
+        "sur": 115,
+        "avant": 40,
+        "maintenant": 43,
+        "portes": [
+          {
+            "host": "www.carrefour.com",
+            "ouvert": [
+              "openai"
+            ],
+            "ferme": []
+          },
+          {
+            "host": "www.danone.com",
+            "ouvert": [
+              "anthropic"
+            ],
+            "ferme": []
+          },
+          {
+            "host": "www.axa.com",
+            "ouvert": [
+              "openai"
+            ],
+            "ferme": []
+          },
+          {
+            "host": "www.loreal.com",
+            "ouvert": [
+              "openai"
+            ],
+            "ferme": []
+          },
+          {
+            "host": "www.francetravail.fr",
+            "ouvert": [
+              "mistral"
+            ],
+            "ferme": []
+          }
+        ]
+      },
+      "hf": {
+        "avant": 28,
+        "maintenant": 28,
+        "modeles": [
+          {
+            "host": "www.orange.com",
+            "avant": 12,
+            "maintenant": 19
+          },
+          {
+            "host": "www.thalesgroup.com",
+            "avant": 0,
+            "maintenant": 2
+          }
+        ]
+      },
+      "courriel": {
+        "releve": 3,
+        "date": "2026-12-08",
+        "impose": {
+          "avant": 3,
+          "maintenant": 3
+        },
+        "reject": {
+          "avant": 63,
+          "maintenant": 64
+        },
+        "portes": [
+          {
+            "host": "alan.com",
+            "changes": [
+              {
+                "quoi": "DNSSEC",
+                "avant": true,
+                "maintenant": false
+              }
+            ]
+          },
+          {
+            "host": "www.education.gouv.fr",
+            "changes": [
+              {
+                "quoi": "DMARC",
+                "avant": null,
+                "maintenant": "none"
+              }
+            ]
+          },
+          {
+            "host": "www.labanquepostale.fr",
+            "changes": [
+              {
+                "quoi": "DMARC",
+                "avant": "quarantine",
+                "maintenant": "reject"
+              }
+            ]
+          }
+        ]
+      }
+    }
   },
   "self": {
     "host": "mesa.black",
@@ -152,6 +258,29 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 847666
           },
+          "ai": [
+            "anthropic"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "accor.in.tmes.trendmicro.eu"
+            ],
+            "provider": "trendmicro",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "none",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "18.185.115.145",
+              "asn": "16509",
+              "as": "AMAZON-02 - Amazon.com, Inc., US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Imperva",
@@ -245,6 +374,36 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 372
+          },
+          "ai": [],
+          "hf": [
+            {
+              "name": "airliquide",
+              "fullname": "Air Liquide",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 27
+            }
+          ],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -343,6 +502,36 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 248419
           },
+          "ai": [],
+          "hf": [
+            {
+              "name": "airbus-ai",
+              "fullname": "Airbus",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 92
+            }
+          ],
+          "mail": {
+            "mx": [
+              "mx1.myeers.net"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "87.190.7.230",
+              "asn": "3320",
+              "as": "DTAG - Deutsche Telekom AG, DE"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Imperva",
@@ -440,6 +629,28 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 1859749
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mx07-002b3401.pphosted.com",
+              "mx08-002b3401.pphosted.com"
+            ],
+            "provider": "proofpoint",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "none",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "185.132.180.24",
+              "asn": "52129",
+              "as": "PROOFPOINT-ASN-EU - Proofpoint, Inc., US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -534,6 +745,63 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 908861
           },
+          "ai": [
+            "openai"
+          ],
+          "hf": [
+            {
+              "name": "axach",
+              "fullname": "AXA Versicherungen AG",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 14
+            },
+            {
+              "name": "AXA-Belgium-AIAS",
+              "fullname": "AXA Belgium - AIAS Team",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 9
+            },
+            {
+              "name": "axa-de",
+              "fullname": "AXA Konzern AG",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 1,
+              "followers": 6
+            },
+            {
+              "name": "axaim",
+              "fullname": "AXA Investment Managers",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 3
+            }
+          ],
+          "mail": {
+            "mx": [
+              "mxa-00181c02.gslb.pphosted.com",
+              "mxb-00181c02.gslb.pphosted.com"
+            ],
+            "provider": "proofpoint",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "185.183.28.15",
+              "asn": "52129",
+              "as": "PROOFPOINT-ASN-EU - Proofpoint, Inc., US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Akamai",
@@ -627,6 +895,30 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 366
+          },
+          "ai": [],
+          "hf": [
+            {
+              "name": "bnpparibas",
+              "fullname": "BNP Paribas",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 1
+            }
+          ],
+          "mail": {
+            "mx": [],
+            "provider": "none",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {}
           },
           "cle": {
             "kind": "cdn",
@@ -726,6 +1018,36 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 337675
           },
+          "ai": [],
+          "hf": [
+            {
+              "name": "BouyguesTelecom",
+              "fullname": "Bouygues Telecom",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 3
+            }
+          ],
+          "mail": {
+            "mx": [
+              "bouygues-com.mail.protection.outlook.com"
+            ],
+            "provider": "microsoft",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "52.101.68.8",
+              "asn": "8075",
+              "as": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Akamai",
@@ -824,6 +1146,28 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 127196
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mxa-0037c801.gslb.pphosted.com",
+              "mxb-0037c801.gslb.pphosted.com"
+            ],
+            "provider": "proofpoint",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "185.183.28.242",
+              "asn": "52129",
+              "as": "PROOFPOINT-ASN-EU - Proofpoint, Inc., US"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -927,6 +1271,42 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 286988
           },
+          "ai": [
+            "openai",
+            "anthropic"
+          ],
+          "hf": [
+            {
+              "name": "Capgemini",
+              "fullname": "Capgemini",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 1,
+              "followers": 1206
+            }
+          ],
+          "mail": {
+            "mx": [
+              "mx1.hc674-87.eu.iphmx.com",
+              "mx1.hc756-17.eu.iphmx.com",
+              "mx2.hc674-87.eu.iphmx.com",
+              "mx2.hc756-17.eu.iphmx.com"
+            ],
+            "provider": "cisco",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "reject",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "23.90.116.128",
+              "asn": "30238",
+              "as": "AS-IRONP-VEGA - Cisco Systems Ironport Division, US"
+            }
+          },
           "cle": {
             "kind": "hebergeur",
             "name": "Automattic (WordPress VIP)",
@@ -1023,6 +1403,40 @@ window.OBSERVATOIRE = {
             "permissions": "geolocation=(),midi=(),microphone=(),camera=(),magnetometer=(),gyroscope=(),fullscreen=(self),payment=()",
             "coop": "",
             "bytes": 36984
+          },
+          "ai": [
+            "openai",
+            "anthropic"
+          ],
+          "hf": [
+            {
+              "name": "Carrefour",
+              "fullname": "Carrefour",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 8
+            }
+          ],
+          "mail": {
+            "mx": [
+              "de-smtp-inbound-1.mimecast.com",
+              "de-smtp-inbound-2.mimecast.com"
+            ],
+            "provider": "mimecast",
+            "mtasts": null,
+            "tlsrpt": true,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "none",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "194.104.110.22",
+              "asn": "39588",
+              "as": "MIMECAST-DE - Mimecast Services Limited, GB"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -1122,6 +1536,36 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 49307
           },
+          "ai": [],
+          "hf": [
+            {
+              "name": "credit-agricole-sa",
+              "fullname": "Credit Agricole",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 3
+            }
+          ],
+          "mail": {
+            "mx": [
+              "mercure.credit-agricole.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "158.190.50.50",
+              "asn": "9159",
+              "as": "UNSPECIFIED - Credit Agricole SA, FR"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Amazon CloudFront",
@@ -1220,6 +1664,29 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 255785
           },
+          "ai": [
+            "anthropic"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mxa-000f8e02.gslb.pphosted.com"
+            ],
+            "provider": "proofpoint",
+            "mtasts": "enforce",
+            "tlsrpt": true,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "143.55.144.8",
+              "asn": "52129",
+              "as": "PROOFPOINT-ASN-EU - Proofpoint, Inc., US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Fastly",
@@ -1317,6 +1784,34 @@ window.OBSERVATOIRE = {
             "permissions": "accelerometer=(), geolocation=(self), fullscreen=(self \"https://www.youtube.com\" \"https://player.youku.com\" \"https://*.3ds.com\" \"https://*.solidworks.com\" \"https://*.draftsight.com\" \"https://delmiaworks.com\" \"https://blog.3dexperienceworks.com\" \"https://edrawingsviewer.com\" \"https://3dexperienceworld.com\" \"https://3dexperienceworks.com\"), autoplay=(self), camera=(self), display-capture=(), encrypted-media=(), gyroscope=(), magnetometer=(), microphone=(self), midi=(), payment=(self), picture-in-picture=(self), publickey-credentials-get=(), sync-xhr=(), usb=(), wake-lock=(), xr-spatial-tracking=(), notifications=(self), push=(self)",
             "coop": "",
             "bytes": 592327
+          },
+          "ai": [
+            "openai",
+            "anthropic",
+            "mistral",
+            "cursor",
+            "perplexity"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mxa-00752701.gslb.pphosted.com",
+              "mxb-00752701.gslb.pphosted.com"
+            ],
+            "provider": "proofpoint",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "205.220.185.186",
+              "asn": "52129",
+              "as": "PROOFPOINT-ASN-EU - Proofpoint, Inc., US"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -1418,6 +1913,28 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 170885
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mxa-00284a02.gslb.pphosted.com",
+              "mxb-00284a02.gslb.pphosted.com"
+            ],
+            "provider": "proofpoint",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "185.183.31.34",
+              "asn": "52129",
+              "as": "PROOFPOINT-ASN-EU - Proofpoint, Inc., US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -1517,6 +2034,28 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 294411
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mxa-00338701.gslb.pphosted.com",
+              "mxb-00338701.gslb.pphosted.com"
+            ],
+            "provider": "proofpoint",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "185.132.180.221",
+              "asn": "52129",
+              "as": "PROOFPOINT-ASN-EU - Proofpoint, Inc., US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Amazon CloudFront",
@@ -1610,6 +2149,38 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 66031
+          },
+          "ai": [
+            "anthropic"
+          ],
+          "hf": [
+            {
+              "name": "EssilorLuxottica",
+              "fullname": "EssilorLuxottica",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 2
+            }
+          ],
+          "mail": {
+            "mx": [
+              "essilorluxottica-com.mail.protection.outlook.com"
+            ],
+            "provider": "microsoft",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "52.101.68.15",
+              "asn": "8075",
+              "as": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -1713,6 +2284,27 @@ window.OBSERVATOIRE = {
             "permissions": "camera=(), microphone=(), geolocation=()",
             "coop": "",
             "bytes": 252562
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "eurofins-com.mail.protection.outlook.com"
+            ],
+            "provider": "microsoft",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "52.101.164.0",
+              "asn": "8075",
+              "as": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US"
+            }
           },
           "cle": {
             "kind": "cloud",
@@ -1818,6 +2410,29 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 421562
           },
+          "ai": [
+            "openai"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "euronext-com.mail.protection.outlook.com"
+            ],
+            "provider": "microsoft",
+            "mtasts": null,
+            "tlsrpt": true,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "52.101.99.0",
+              "asn": "8075",
+              "as": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Amazon CloudFront",
@@ -1916,6 +2531,28 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 1131
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mxa-0018c002.gslb.pphosted.com",
+              "mxb-0018c002.gslb.pphosted.com"
+            ],
+            "provider": "proofpoint",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "185.132.182.222",
+              "asn": "52129",
+              "as": "PROOFPOINT-ASN-EU - Proofpoint, Inc., US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -2011,6 +2648,30 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 209093
+          },
+          "ai": [
+            "anthropic"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mxa-00168301.gslb.pphosted.com",
+              "mxb-00168301.gslb.pphosted.com"
+            ],
+            "provider": "proofpoint",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "91.207.212.22",
+              "asn": "52129",
+              "as": "PROOFPOINT-ASN-EU - Proofpoint, Inc., US"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -2109,6 +2770,40 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 185332
+          },
+          "ai": [
+            "openai",
+            "anthropic"
+          ],
+          "hf": [
+            {
+              "name": "loreal",
+              "fullname": "L'Oréal",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 57
+            }
+          ],
+          "mail": {
+            "mx": [
+              "mxa-002fa101.gslb.pphosted.com",
+              "mxb-002fa101.gslb.pphosted.com"
+            ],
+            "provider": "proofpoint",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "185.183.28.107",
+              "asn": "52129",
+              "as": "PROOFPOINT-ASN-EU - Proofpoint, Inc., US"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -2209,6 +2904,27 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 247853
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "legrandgroup-com.mail.protection.outlook.com"
+            ],
+            "provider": "microsoft",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": null,
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "52.101.103.36",
+              "asn": "8075",
+              "as": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Amazon CloudFront",
@@ -2305,6 +3021,39 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 2257587
           },
+          "ai": [
+            "openai"
+          ],
+          "hf": [
+            {
+              "name": "LVMHR",
+              "fullname": "LVMH Recherche",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 3
+            }
+          ],
+          "mail": {
+            "mx": [
+              "mxa-0024c501.gslb.pphosted.com",
+              "mxb-0024c501.gslb.pphosted.com"
+            ],
+            "provider": "proofpoint",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "185.132.182.97",
+              "asn": "52129",
+              "as": "PROOFPOINT-ASN-EU - Proofpoint, Inc., US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Akamai",
@@ -2392,6 +3141,28 @@ window.OBSERVATOIRE = {
             "permissions": "fullscreen=(self \"https://www.youtube.com\")",
             "coop": "",
             "bytes": 923865
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "de-smtp-inbound-1.mimecast.com",
+              "de-smtp-inbound-2.mimecast.com"
+            ],
+            "provider": "mimecast",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "quarantine",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "194.104.110.22",
+              "asn": "39588",
+              "as": "MIMECAST-DE - Mimecast Services Limited, GB"
+            }
           },
           "cle": {
             "kind": "cloud",
@@ -2490,6 +3261,40 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 170830
+          },
+          "ai": [
+            "openai",
+            "anthropic"
+          ],
+          "hf": [
+            {
+              "name": "Orange",
+              "fullname": "Orange",
+              "models": 19,
+              "datasets": 15,
+              "spaces": 1,
+              "followers": 440
+            }
+          ],
+          "mail": {
+            "mx": [
+              "smtp-ina.orange.com",
+              "smtp-inb.orange.com"
+            ],
+            "provider": "orange",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "none",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "80.12.126.182",
+              "asn": "3215",
+              "as": "AS3215 - Orange S.A., FR"
+            }
           },
           "cle": {
             "kind": "propre",
@@ -2592,6 +3397,29 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 165930
           },
+          "ai": [
+            "openai"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "pernodricard-com01e.mail.protection.outlook.com"
+            ],
+            "provider": "microsoft",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "52.101.157.80",
+              "asn": "8075",
+              "as": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Amazon CloudFront",
@@ -2674,6 +3502,47 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 20807
+          },
+          "ai": [
+            "openai",
+            "cursor"
+          ],
+          "hf": [
+            {
+              "name": "PublicisGroupeAI",
+              "fullname": "Publicis Groupe",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 21
+            },
+            {
+              "name": "publicisgroupe",
+              "fullname": "Publicis Groupe",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 4
+            }
+          ],
+          "mail": {
+            "mx": [
+              "publicisgroupe-com.mail.protection.outlook.com"
+            ],
+            "provider": "microsoft",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "none",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "52.101.42.81",
+              "asn": "8075",
+              "as": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -2764,6 +3633,37 @@ window.OBSERVATOIRE = {
             "permissions": "autoplay=(self \"https://assets.renaultgroup.com\" \"https://staging-assets.renaultgroup.com\"), fullscreen=(self), geolocation=(self)",
             "coop": "",
             "bytes": 346215
+          },
+          "ai": [],
+          "hf": [
+            {
+              "name": "Renault",
+              "fullname": "Renault Group",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 58
+            }
+          ],
+          "mail": {
+            "mx": [
+              "mx1.hc1506-8.eu.iphmx.com",
+              "mx2.hc1506-8.eu.iphmx.com"
+            ],
+            "provider": "cisco",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "23.90.122.141",
+              "asn": "30238",
+              "as": "AS-IRONP-VEGA - Cisco Systems Ironport Division, US"
+            }
           },
           "cle": {
             "kind": "cloud",
@@ -2863,6 +3763,30 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 199618
           },
+          "ai": [],
+          "hf": [
+            {
+              "name": "SafranGroup",
+              "fullname": "Safran",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 23
+            }
+          ],
+          "mail": {
+            "mx": [],
+            "provider": "none",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": null,
+            "spf": "-all",
+            "starttls": null,
+            "net": {}
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -2957,6 +3881,28 @@ window.OBSERVATOIRE = {
             "permissions": "accelerometer=(),camera=(),clipboard-read=(),clipboard-write=(),geolocation=(),gyroscope=(),hid=(),magnetometer=(),microphone=(),payment=(),publickey-credentials-get=(),screen-wake-lock=(),serial=(),sync-xhr=(),usb=(),xr-spatial-tracking=*",
             "coop": "same-origin",
             "bytes": 127238
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mxa-002c9e02.gslb.pphosted.com",
+              "mxb-002c9e02.gslb.pphosted.com"
+            ],
+            "provider": "proofpoint",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "205.220.184.235",
+              "asn": "52129",
+              "as": "PROOFPOINT-ASN-EU - Proofpoint, Inc., US"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -3055,6 +4001,40 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 270805
+          },
+          "ai": [
+            "anthropic",
+            "cursor"
+          ],
+          "hf": [
+            {
+              "name": "Sanofi",
+              "fullname": "Sanofi",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 123
+            }
+          ],
+          "mail": {
+            "mx": [
+              "de-smtp-inbound-1.mimecast.com",
+              "de-smtp-inbound-2.mimecast.com"
+            ],
+            "provider": "mimecast",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "194.104.110.22",
+              "asn": "39588",
+              "as": "MIMECAST-DE - Mimecast Services Limited, GB"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -3158,6 +4138,40 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 1279005
           },
+          "ai": [
+            "anthropic",
+            "cursor"
+          ],
+          "hf": [
+            {
+              "name": "SchneiderElectric",
+              "fullname": "Schneider Electric",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 76
+            }
+          ],
+          "mail": {
+            "mx": [
+              "de-smtp-inbound-1.mimecast.com",
+              "de-smtp-inbound-2.mimecast.com"
+            ],
+            "provider": "mimecast",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "194.104.110.22",
+              "asn": "39588",
+              "as": "MIMECAST-DE - Mimecast Services Limited, GB"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Akamai",
@@ -3256,6 +4270,27 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 206057
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mail.iap.socgen.com"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "194.119.31.8",
+              "asn": "3299",
+              "as": "UNSPECIFIED - Societe Generale S.A., FR"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Imperva",
@@ -3352,6 +4387,36 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 100340
+          },
+          "ai": [],
+          "hf": [
+            {
+              "name": "Stellantis",
+              "fullname": "Stellantis",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 46
+            }
+          ],
+          "mail": {
+            "mx": [
+              "stellantis-com.mail.protection.outlook.com"
+            ],
+            "provider": "microsoft",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "52.101.68.29",
+              "asn": "8075",
+              "as": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -3452,6 +4517,36 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 250177
           },
+          "ai": [],
+          "hf": [
+            {
+              "name": "STMicroelectronics",
+              "fullname": "STMicroelectronics",
+              "models": 65,
+              "datasets": 0,
+              "spaces": 2,
+              "followers": 128
+            }
+          ],
+          "mail": {
+            "mx": [
+              "st-com.mail.protection.outlook.com"
+            ],
+            "provider": "microsoft",
+            "mtasts": "testing",
+            "tlsrpt": true,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "52.101.103.137",
+              "asn": "8075",
+              "as": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Akamai",
@@ -3546,6 +4641,37 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 1151
+          },
+          "ai": [],
+          "hf": [
+            {
+              "name": "thalesgroup",
+              "fullname": "Thales",
+              "models": 2,
+              "datasets": 1,
+              "spaces": 1,
+              "followers": 116
+            }
+          ],
+          "mail": {
+            "mx": [
+              "mx01.thalesgroup.com",
+              "mx02.thalesgroup.com"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "23.90.119.252",
+              "asn": "30238",
+              "as": "AS-IRONP-VEGA - Cisco Systems Ironport Division, US"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -3644,6 +4770,30 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 114441
           },
+          "ai": [
+            "anthropic",
+            "mistral"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "totalenergies-com.mail.protection.outlook.com"
+            ],
+            "provider": "microsoft",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "52.101.68.12",
+              "asn": "8075",
+              "as": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -3738,6 +4888,28 @@ window.OBSERVATOIRE = {
             "permissions": "camera=(), microphone=(), geolocation=()",
             "coop": "",
             "bytes": 390403
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mxa-001c6c01.gslb.pphosted.com",
+              "mxb-001c6c01.gslb.pphosted.com"
+            ],
+            "provider": "proofpoint",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "91.207.212.76",
+              "asn": "52129",
+              "as": "PROOFPOINT-ASN-EU - Proofpoint, Inc., US"
+            }
           },
           "cle": {
             "kind": "cloud",
@@ -3838,6 +5010,36 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 120293
           },
+          "ai": [],
+          "hf": [
+            {
+              "name": "VeoliaDigital",
+              "fullname": "Veolia",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 10
+            }
+          ],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -3921,6 +5123,28 @@ window.OBSERVATOIRE = {
             "permissions": "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=()",
             "coop": "",
             "bytes": 164058
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mxa-00810f01.gslb.pphosted.com",
+              "mxb-00810f01.gslb.pphosted.com"
+            ],
+            "provider": "proofpoint",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "66.159.244.90",
+              "asn": "52129",
+              "as": "PROOFPOINT-ASN-EU - Proofpoint, Inc., US"
+            }
           },
           "cle": {
             "kind": "propre",
@@ -4031,6 +5255,36 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 1600047
           },
+          "ai": [],
+          "hf": [
+            {
+              "name": "Alan-health",
+              "fullname": "Alan",
+              "models": 2,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 23
+            }
+          ],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -4131,6 +5385,29 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 519626
           },
+          "ai": [
+            "anthropic"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "quarantine",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
+          },
           "cle": {
             "kind": "cloud",
             "name": "Google Cloud",
@@ -4228,6 +5505,27 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 1135457
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -4327,6 +5625,27 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 171970
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
+          },
           "cle": {
             "kind": "cloud",
             "name": "Google Cloud",
@@ -4424,6 +5743,38 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 114524
+          },
+          "ai": [
+            "anthropic"
+          ],
+          "hf": [
+            {
+              "name": "brevo",
+              "fullname": "Brevo",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 5
+            }
+          ],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -4523,6 +5874,30 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 577311
+          },
+          "ai": [
+            "anthropic",
+            "cursor"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
           },
           "cle": {
             "kind": "cloud",
@@ -4625,6 +6000,29 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 163554
           },
+          "ai": [
+            "anthropic"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
+          },
           "cle": {
             "kind": "cloud",
             "name": "Amazon Web Services",
@@ -4726,6 +6124,30 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 214637
           },
+          "ai": [
+            "anthropic",
+            "cursor"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": true,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -4826,6 +6248,27 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 464104
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "exotec-com.mail.protection.outlook.com"
+            ],
+            "provider": "microsoft",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "52.101.164.0",
+              "asn": "8075",
+              "as": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Fastly",
@@ -4920,6 +6363,31 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 364008
+          },
+          "ai": [
+            "openai",
+            "anthropic",
+            "mistral"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "none",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
           },
           "cle": {
             "kind": "cloud",
@@ -5023,6 +6491,27 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 343263
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Amazon CloudFront",
@@ -5125,6 +6614,30 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 247198
           },
+          "ai": [
+            "openai",
+            "anthropic"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "reject",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -5226,6 +6739,27 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 270006
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": "testing",
+            "tlsrpt": true,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "reject",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -5324,6 +6858,29 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 134217
+          },
+          "ai": [
+            "openai"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
           },
           "cle": {
             "kind": "cloud",
@@ -5424,6 +6981,27 @@ window.OBSERVATOIRE = {
             "coop": "same-origin-allow-popups",
             "bytes": 379247
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -5519,6 +7097,31 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 253000
+          },
+          "ai": [
+            "openai",
+            "anthropic",
+            "cursor"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
           },
           "cle": {
             "kind": "cloud",
@@ -5617,6 +7220,30 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 318172
           },
+          "ai": [
+            "mistral",
+            "cursor"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mailstream-eu1.mxrecord.io"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "172.65.245.214",
+              "asn": "13335",
+              "as": "CLOUDFLARENET - Cloudflare, Inc., US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -5690,6 +7317,31 @@ window.OBSERVATOIRE = {
             "permissions": "geolocation=(), microphone=(), camera=(), payment=()",
             "coop": "same-origin",
             "bytes": 557493
+          },
+          "ai": [
+            "openai",
+            "anthropic",
+            "cursor"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "reject",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
           },
           "cle": {
             "kind": "cloud",
@@ -5769,6 +7421,30 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 0
+          },
+          "ai": [
+            "openai",
+            "anthropic"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "nwgroupe-com0e.mail.protection.outlook.com"
+            ],
+            "provider": "microsoft",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "52.101.209.28",
+              "asn": "8075",
+              "as": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US"
+            }
           },
           "cle": {
             "kind": "hebergeur",
@@ -5870,6 +7546,29 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 295418
           },
+          "ai": [
+            "anthropic"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "pasqal-com.mail.protection.outlook.com"
+            ],
+            "provider": "microsoft",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "52.101.164.0",
+              "asn": "8075",
+              "as": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US"
+            }
+          },
           "cle": {
             "kind": "hebergeur",
             "name": "Automattic (WordPress VIP)",
@@ -5966,6 +7665,30 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 997
+          },
+          "ai": [
+            "openai",
+            "cursor"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -6064,6 +7787,31 @@ window.OBSERVATOIRE = {
             "permissions": "accelerometer=(self), ambient-light-sensor=(), autoplay=(self), camera=(self), encrypted-media=(), fullscreen=(self \"https://*.youtube.com\"), geolocation=(self), gyroscope=(), magnetometer=(), microphone=(self), midi=(), payment=(self \"https://checkout.stripe.com\" \"https://hooks.stripe.com\" \"https://js.stripe.com\"), picture-in-picture=(self \"https://*.youtube.com\"), usb=(self)",
             "coop": "",
             "bytes": 661546
+          },
+          "ai": [
+            "openai",
+            "anthropic",
+            "cursor"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": true,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -6167,6 +7915,40 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 458648
           },
+          "ai": [
+            "openai",
+            "anthropic",
+            "cursor"
+          ],
+          "hf": [
+            {
+              "name": "Pigment-corp",
+              "fullname": "Pigment",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 6
+            }
+          ],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": "enforce",
+            "tlsrpt": true,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -6263,6 +8045,31 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 6707
+          },
+          "ai": [
+            "openai",
+            "anthropic",
+            "cursor"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -6366,6 +8173,29 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 170291
           },
+          "ai": [
+            "anthropic"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -6461,6 +8291,29 @@ window.OBSERVATOIRE = {
             "permissions": "camera=(), geolocation=(), microphone=()",
             "coop": "same-origin-allow-popups",
             "bytes": 116622
+          },
+          "ai": [
+            "anthropic"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -6560,6 +8413,29 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 28593
           },
+          "ai": [
+            "anthropic"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -6657,6 +8533,30 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 222942
+          },
+          "ai": [
+            "anthropic",
+            "cursor"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
           },
           "cle": {
             "kind": "cloud",
@@ -6757,6 +8657,36 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 620488
           },
+          "ai": [],
+          "hf": [
+            {
+              "name": "veepee",
+              "fullname": "Veepee",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 33
+            }
+          ],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -6856,6 +8786,27 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 100565
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "verkor-com.mail.protection.outlook.com"
+            ],
+            "provider": "microsoft",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "52.101.164.0",
+              "asn": "8075",
+              "as": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -6954,6 +8905,29 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 248830
           },
+          "ai": [
+            "anthropic"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -7051,6 +9025,31 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 358008
           },
+          "ai": [
+            "openai",
+            "anthropic",
+            "cursor"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "none",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
+          },
           "cle": {
             "kind": "cloud",
             "name": "Amazon Web Services",
@@ -7140,6 +9139,27 @@ window.OBSERVATOIRE = {
             "permissions": "accelerometer=(), geolocation=(), fullscreen=(self \"https://demo.arcade.software\"), ambient-light-sensor=(), autoplay=(), battery=(), camera=(), display-capture=()",
             "coop": "",
             "bytes": 223415
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "younited-com.mail.protection.outlook.com"
+            ],
+            "provider": "microsoft",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "52.101.91.156",
+              "asn": "8075",
+              "as": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US"
+            }
           },
           "cle": {
             "kind": "cloud",
@@ -7245,6 +9265,27 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 299518
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mail.dgfip.finances.gouv.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "145.242.11.31",
+              "asn": "34177",
+              "as": "CELESTE-AS - Celeste SAS, FR"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Akamai",
@@ -7331,6 +9372,27 @@ window.OBSERVATOIRE = {
             "permissions": "accelerometer=(), ambient-light-sensor=(), autoplay=(), battery=(), camera=(), cross-origin-isolated=(), display-capture=(), document-domain=(), encrypted-media=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), fullscreen=*, geolocation=(self), gyroscope=(), keyboard-map=(), magnetometer=(), microphone=(), midi=(), navigation-override=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), sync-xhr=*, usb=(), xr-spatial-tracking=()",
             "coop": "same-origin-allow-popups",
             "bytes": 53153
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "relay1-c.dila.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "none",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "185.24.187.180",
+              "asn": "60855",
+              "as": "DISIC-RIE-AS - LA DIRECTION INTERMINISTERIELLE DU NUMERIQUE, FR"
+            }
           },
           "cle": {
             "kind": "hebergeur",
@@ -7428,6 +9490,27 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 30717
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mail-01.franceconnect.gouv.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "82.210.16.170",
+              "asn": "34177",
+              "as": "CELESTE-AS - Celeste SAS, FR"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -7528,6 +9611,27 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 89265
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "assurancemaladiefr.mail.protection.outlook.com"
+            ],
+            "provider": "microsoft",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "52.101.166.2",
+              "asn": "8075",
+              "as": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -7611,6 +9715,28 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 123183
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mel1.cnaf.fr",
+              "mel2.cnaf.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "91.231.174.103",
+              "asn": "204835",
+              "as": "IMS3 - Caisse Nationale des Allocations Familiales (CNAF), FR"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -7709,6 +9835,32 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 361928
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mx11.urssaf.fr",
+              "mx21.urssaf.fr",
+              "mx31.urssaf.fr",
+              "mx41.urssaf.fr",
+              "mx51.urssaf.fr",
+              "mx61.urssaf.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "91.209.25.135",
+              "asn": "48140",
+              "as": "cirtilnet - Agence Centrale Des Organismes De Securite Sociale, FR"
+            }
+          },
           "cle": {
             "kind": "propre",
             "name": "Cirtil (Urssaf)",
@@ -7795,6 +9947,30 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 23266
+          },
+          "ai": [
+            "mistral"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mx1.hc1819-26.eu.iphmx.com",
+              "mx2.hc1819-26.eu.iphmx.com"
+            ],
+            "provider": "cisco",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "194.165.205.34",
+              "asn": "30238",
+              "as": "AS-IRONP-VEGA - Cisco Systems Ironport Division, US"
+            }
           },
           "cle": {
             "kind": "propre",
@@ -7889,6 +10065,27 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 222
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mx1.ants.gouv.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "none",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "217.108.240.82",
+              "asn": "3215",
+              "as": "AS3215 - Orange S.A., FR"
+            }
           },
           "cle": {
             "kind": "hebergeur",
@@ -7987,6 +10184,30 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 229001
           },
+          "ai": [
+            "anthropic"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mail0.elysee.fr",
+              "mail10.elysee.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "185.24.185.86",
+              "asn": "60855",
+              "as": "DISIC-RIE-AS - LA DIRECTION INTERMINISTERIELLE DU NUMERIQUE, FR"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -8081,6 +10302,27 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 259890
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mx1.mgn.net"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "195.46.193.218",
+              "asn": "8784",
+              "as": "AS8784 - Odigo SASU, FR"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -8179,6 +10421,27 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 75553
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "tigre.interieur.gouv.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": true,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "143.196.251.35",
+              "asn": "60855",
+              "as": "DISIC-RIE-AS - LA DIRECTION INTERMINISTERIELLE DU NUMERIQUE, FR"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -8257,6 +10520,28 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 222
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mx01.m03.pfai.din.gouv.fr",
+              "mx02.m03.pfai.din.gouv.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": null,
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "143.126.248.45",
+              "asn": "60855",
+              "as": "DISIC-RIE-AS - LA DIRECTION INTERMINISTERIELLE DU NUMERIQUE, FR"
+            }
           },
           "cle": {
             "kind": "propre",
@@ -8354,6 +10639,27 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 135426
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "relaismsg.finances.gouv.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": null,
+            "starttls": null,
+            "net": {
+              "ip": "193.17.19.75",
+              "asn": "60855",
+              "as": "DISIC-RIE-AS - LA DIRECTION INTERMINISTERIELLE DU NUMERIQUE, FR"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -8437,6 +10743,30 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 80752
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mx01.m24.pfai.din.gouv.fr",
+              "mx02.m24.pfai.din.gouv.fr",
+              "mx03.m24.pfai.din.gouv.fr",
+              "mx04.m24.pfai.din.gouv.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "143.126.248.52",
+              "asn": "60855",
+              "as": "DISIC-RIE-AS - LA DIRECTION INTERMINISTERIELLE DU NUMERIQUE, FR"
+            }
           },
           "cle": {
             "kind": "propre",
@@ -8533,6 +10863,30 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 89211
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "pro075001app410.social.gouv.fr",
+              "pro075001app411.social.gouv.fr",
+              "pro093001app412.social.gouv.fr",
+              "pro093001app413.social.gouv.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "~all",
+            "starttls": null,
+            "net": {
+              "ip": "164.131.244.121",
+              "asn": "60855",
+              "as": "DISIC-RIE-AS - LA DIRECTION INTERMINISTERIELLE DU NUMERIQUE, FR"
+            }
+          },
           "cle": {
             "kind": "hebergeur",
             "name": "Cegedim.Cloud",
@@ -8628,6 +10982,28 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 94224
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mx-front-zi-de.adc.education.fr",
+              "mx-front-zi-du.adc.education.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "none",
+            "spf": null,
+            "starttls": null,
+            "net": {
+              "ip": "193.49.70.20",
+              "asn": "2200",
+              "as": "FR-RENATER - RENATER, FR"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -8711,6 +11087,28 @@ window.OBSERVATOIRE = {
             "permissions": "camera=(), geolocation=(), microphone=(), payment=(), usb=()",
             "coop": "",
             "bytes": 131123
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "smtp1.diplomatie.gouv.fr",
+              "smtp2.diplomatie.gouv.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "185.149.13.97",
+              "asn": "50588",
+              "as": "FR-MAE - Ministere De L_europe Et Des Affaires Etrangeres, FR"
+            }
           },
           "cle": {
             "kind": "propre",
@@ -8807,6 +11205,21 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 212
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [],
+            "provider": "none",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {}
           },
           "cle": {
             "kind": "cdn",
@@ -8907,6 +11320,37 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 85106
           },
+          "ai": [],
+          "hf": [
+            {
+              "name": "cnil",
+              "fullname": "CNIL",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 2,
+              "followers": 13
+            }
+          ],
+          "mail": {
+            "mx": [
+              "mail-premium.cnil.fr",
+              "mail-premium2.cnil.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "185.24.184.82",
+              "asn": "60855",
+              "as": "DISIC-RIE-AS - LA DIRECTION INTERMINISTERIELLE DU NUMERIQUE, FR"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -9006,6 +11450,30 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 374814
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mail1.banque-france.fr",
+              "mail10.banque-france.fr",
+              "mail2.banque-france.fr",
+              "mail20.banque-france.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "62.23.47.172",
+              "asn": "8220",
+              "as": "COLT - COLT Technology Services Group Limited, GB"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Akamai",
@@ -9094,6 +11562,36 @@ window.OBSERVATOIRE = {
             "permissions": "sync-xhr=('https://*.credit-agricole.fr')",
             "coop": "same-origin-allow-popups",
             "bytes": 414192
+          },
+          "ai": [],
+          "hf": [
+            {
+              "name": "credit-agricole-sa",
+              "fullname": "Credit Agricole",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 3
+            }
+          ],
+          "mail": {
+            "mx": [
+              "mercure.credit-agricole.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "158.190.50.50",
+              "asn": "9159",
+              "as": "UNSPECIFIED - Credit Agricole SA, FR"
+            }
           },
           "cle": {
             "kind": "propre",
@@ -9190,6 +11688,30 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 208237
           },
+          "ai": [],
+          "hf": [
+            {
+              "name": "bnpparibas",
+              "fullname": "BNP Paribas",
+              "models": 0,
+              "datasets": 0,
+              "spaces": 0,
+              "followers": 1
+            }
+          ],
+          "mail": {
+            "mx": [],
+            "provider": "none",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {}
+          },
           "cle": {
             "kind": "cdn",
             "name": "Akamai",
@@ -9272,6 +11794,27 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 126728
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mail.iap.socgen.com"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "194.119.31.10",
+              "asn": "3299",
+              "as": "UNSPECIFIED - Societe Generale S.A., FR"
+            }
           },
           "cle": {
             "kind": "cloud",
@@ -9370,6 +11913,30 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 221085
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "rpi0i692.laposte.fr",
+              "rpi0i694.laposte.fr",
+              "rpi0i752.laposte.fr",
+              "rpi0i754.laposte.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "178.213.67.13",
+              "asn": "35676",
+              "as": "LA-POSTE - La Poste S.A., FR"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Akamai",
@@ -9467,6 +12034,27 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 434769
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mercure.credit-agricole.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "none",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "158.190.50.50",
+              "asn": "9159",
+              "as": "UNSPECIFIED - Credit Agricole SA, FR"
+            }
           },
           "cle": {
             "kind": "cloud",
@@ -9567,6 +12155,27 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 352118
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mail-in.protection.bpce-it.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "91.135.189.190",
+              "asn": "213466",
+              "as": "FR-BPCE - BPCE S.A., FR"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Amazon CloudFront",
@@ -9666,6 +12275,27 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 339859
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mail-in.protection.bpce-it.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "91.135.189.190",
+              "asn": "213466",
+              "as": "FR-BPCE - BPCE S.A., FR"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Amazon CloudFront",
@@ -9748,6 +12378,28 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 36375
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "smtp1-inki.e-i.net",
+              "smtp1-insi.e-i.net"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "145.226.163.230",
+              "asn": "8255",
+              "as": "EURO-INFORMATION - Euro-Information-Europeenne de Traitement de l_Information SAS, FR"
+            }
+          },
           "cle": {
             "kind": "propre",
             "name": "Euro-Information (Crédit Mutuel)",
@@ -9829,6 +12481,28 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 175223
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "smtp1-inki.e-i.net",
+              "smtp1-insi.e-i.net"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "145.226.163.230",
+              "asn": "8255",
+              "as": "EURO-INFORMATION - Euro-Information-Europeenne de Traitement de l_Information SAS, FR"
+            }
           },
           "cle": {
             "kind": "propre",
@@ -9928,6 +12602,28 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 345342
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mail001.boursorama.fr",
+              "mail101.boursorama.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "193.108.111.206",
+              "asn": "208128",
+              "as": "BRS-BOI - BOURSORAMA S.A., FR"
+            }
+          },
           "cle": {
             "kind": "propre",
             "name": "Boursorama",
@@ -10026,6 +12722,30 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 897638
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mx5.arkea.com",
+              "mx6.arkea.com",
+              "mx7.arkea.com",
+              "mx8.arkea.com"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "195.101.71.8",
+              "asn": "3215",
+              "as": "AS3215 - Orange S.A., FR"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Amazon CloudFront",
@@ -10121,6 +12841,27 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 198936
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "smtp-in-internet-usr-m.gslb.srv.bnpparibas"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "155.140.74.100",
+              "asn": "25215",
+              "as": "BNP-Paribas - BNP PARIBAS S.A., FR"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -10230,6 +12971,27 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 1685050
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "aspmx.l.google.com"
+            ],
+            "provider": "google",
+            "mtasts": "enforce",
+            "tlsrpt": true,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "142.251.127.27",
+              "asn": "15169",
+              "as": "GOOGLE - Google LLC, US"
+            }
+          },
           "cle": {
             "kind": "cdn",
             "name": "Cloudflare",
@@ -10319,6 +13081,27 @@ window.OBSERVATOIRE = {
             "coop": "same-origin-allow-popups",
             "bytes": 6183
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "smtps1.monespacesante.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "80.78.4.76",
+              "asn": "21000",
+              "as": "ATOS-AS - Atos France SAS, FR"
+            }
+          },
           "cle": {
             "kind": "hebergeur",
             "name": "Atos",
@@ -10401,6 +13184,28 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 319182
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "vade-mx-fr01.hornetsecurity.com",
+              "vade-mx-fr02.hornetsecurity.com"
+            ],
+            "provider": "vade",
+            "mtasts": "testing",
+            "tlsrpt": true,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "94.100.138.100",
+              "asn": "25091",
+              "as": "IP-Max - IP-Max SA, CH"
+            }
           },
           "cle": {
             "kind": "cdn",
@@ -10489,6 +13294,28 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 89671
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mxa-00365e01.gslb.pphosted.com",
+              "mxb-00365e01.gslb.pphosted.com"
+            ],
+            "provider": "proofpoint",
+            "mtasts": "testing",
+            "tlsrpt": true,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "reject",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "185.183.28.223",
+              "asn": "52129",
+              "as": "PROOFPOINT-ASN-EU - Proofpoint, Inc., US"
+            }
+          },
           "cle": {
             "kind": "hebergeur",
             "name": "Alter Way",
@@ -10574,6 +13401,30 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 105203
+          },
+          "ai": [
+            "openai",
+            "mistral"
+          ],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "chulyon-fr0i.mail.protection.outlook.com"
+            ],
+            "provider": "microsoft",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "none",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "52.101.91.21",
+              "asn": "8075",
+              "as": "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US"
+            }
           },
           "cle": {
             "kind": "hebergeur",
@@ -10663,6 +13514,27 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 61295
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "fwmail.chu-bordeaux.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "194.167.180.30",
+              "asn": "2200",
+              "as": "FR-RENATER - RENATER, FR"
+            }
+          },
           "cle": {
             "kind": "hebergeur",
             "name": "Renater",
@@ -10746,6 +13618,28 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 430536
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "vade-mx-fr01.hornetsecurity.com",
+              "vade-mx-fr02.hornetsecurity.com"
+            ],
+            "provider": "vade",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "none",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "94.100.138.100",
+              "asn": "25091",
+              "as": "IP-Max - IP-Max SA, CH"
+            }
           },
           "cle": {
             "kind": "hebergeur",
@@ -10842,6 +13736,27 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 109209
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mib.chu-toulouse.fr"
+            ],
+            "provider": "other",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "none",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "193.57.201.124",
+              "asn": "215928",
+              "as": "FR-CHU-TLSE - Centre Hospitalier Universitaire de Toulouse, FR"
+            }
+          },
           "cle": {
             "kind": "hebergeur",
             "name": "Over-Link",
@@ -10936,6 +13851,28 @@ window.OBSERVATOIRE = {
             "coop": "",
             "bytes": 145744
           },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "mxa-0033df01.gslb.pphosted.com",
+              "mxb-0033df01.gslb.pphosted.com"
+            ],
+            "provider": "proofpoint",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": true,
+            "dmarc": "quarantine",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "66.159.235.59",
+              "asn": "52129",
+              "as": "PROOFPOINT-ASN-EU - Proofpoint, Inc., US"
+            }
+          },
           "cle": {
             "kind": "hebergeur",
             "name": "Gigalis",
@@ -11022,6 +13959,28 @@ window.OBSERVATOIRE = {
             "permissions": "",
             "coop": "",
             "bytes": 173560
+          },
+          "ai": [],
+          "hf": [],
+          "mail": {
+            "mx": [
+              "vade-mx-fr01.hornetsecurity.com",
+              "vade-mx-fr02.hornetsecurity.com"
+            ],
+            "provider": "vade",
+            "mtasts": null,
+            "tlsrpt": false,
+            "dane": false,
+            "tlsa": false,
+            "dnssec": false,
+            "dmarc": "none",
+            "spf": "-all",
+            "starttls": null,
+            "net": {
+              "ip": "94.100.138.100",
+              "asn": "25091",
+              "as": "IP-Max - IP-Max SA, CH"
+            }
           },
           "cle": {
             "kind": "hebergeur",

@@ -2202,6 +2202,52 @@
             );
             if (rows.length) ch.append(h('ul', { class: 'cle-liste' }, rows));
         }
+
+        // The other subjects, measured again the same day: the AI providers and
+        // Hugging Face since relevé 2, the mail since relevé 3 (autres.sh, in
+        // the meta). Said in a few lines, each with its own date.
+        const A = M.autres;
+        if (A) {
+            const ent = new Map(all.map(e => [e.host, e.name]));
+            const nm = host => ent.get(host) || host;
+            const fr = d => new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${d}T12:00:00`));
+            const label = k => PROVIDERS[k]?.label || k;
+            const list = l => l.length > 1 ? `${l.slice(0, -1).join(', ')} et ${l.at(-1)}` : l.join('');
+            const sec2 = h('section', { class: 'wrap qui cle-depuis', 'aria-labelledby': 'autres-titre' });
+            (document.querySelector('.cle-depuis') || sec).after(sec2);
+            const items = [];
+            if (A.ia) {
+                const opened = A.ia.portes.filter(p => p.ouvert.length).map(p => `${nm(p.host)} (${list(p.ouvert.map(label))})`);
+                const closed = A.ia.portes.filter(p => p.ferme.length).map(p => `${nm(p.host)} (${list(p.ferme.map(label))})`);
+                items.push(h('li', null, h('b', null, `L'IA, depuis le relevé ${A.ia.releve} (${fr(A.ia.date)}) : `),
+                    `${A.ia.maintenant} organisations sur ${A.ia.sur} ont ouvert un espace chez un fournisseur d'IA, contre ${A.ia.avant}. `,
+                    opened.length ? `${plural(opened.length, 'en a ouvert un nouveau', 'en ont ouvert un nouveau')} : ${list(opened)}. ` : '',
+                    closed.length ? `${plural(closed.length, "en a fermé un", "en ont fermé un")} : ${list(closed)}.` : `Aucune n'en a fermé.`));
+            }
+            if (A.hf) {
+                const moved = A.hf.modeles.map(m => `${nm(m.host)} passe de ${m.avant} à ${m.maintenant} modèles`);
+                items.push(h('li', null, h('b', null, `Hugging Face, depuis le relevé ${A.ia?.releve ?? 2} : `),
+                    A.hf.maintenant === A.hf.avant ? `toujours ${A.hf.maintenant} comptes vérifiés. ` : `${A.hf.maintenant} comptes vérifiés, contre ${A.hf.avant}. `,
+                    moved.length ? `${list(moved)}.` : ''));
+            }
+            if (A.courriel) {
+                const C = A.courriel;
+                const say = c => c.quoi === 'DNSSEC' ? (c.maintenant ? 'signe désormais sa zone (DNSSEC)' : 'ne signe plus sa zone (DNSSEC)')
+                    : c.avant == null ? `publie désormais une politique ${c.quoi} (${c.maintenant})`
+                    : c.maintenant == null ? `ne publie plus de politique ${c.quoi}`
+                    : `passe ${c.quoi} de ${c.avant} à ${c.maintenant}`;
+                const moved = C.portes.map(p => `${nm(p.host)} ${p.changes.map(say).join(' et ')}`);
+                items.push(h('li', null, h('b', null, `Le courriel, depuis le relevé ${C.releve} (${fr(C.date)}) : `),
+                    C.impose.maintenant === C.impose.avant ? `toujours ${C.impose.maintenant} organisations qui imposent que leur courrier arrive chiffré ; ` : `${C.impose.maintenant} organisations imposent que leur courrier arrive chiffré, contre ${C.impose.avant} ; `,
+                    `${C.reject.maintenant} refusent le courrier usurpé (DMARC reject), contre ${C.reject.avant}. `,
+                    moved.length ? `${list(moved)}.` : ''));
+            }
+            sec2.append(
+                h('p', { class: 'sur' }, `Depuis les autres relevés`),
+                h('h2', { id: 'autres-titre' }, `L'IA et le courriel, mesurés à nouveau le ${dateFr}.`),
+                h('p', null, `Le même jour, les mêmes organisations ont été relues sur les sujets des relevés précédents, de la même façon qu'alors. Le passage du courrier en post-quantique, mesuré depuis notre serveur sur le port 25, n'a pas été refait.`),
+                h('ul', { class: 'cle-liste' }, items));
+        }
     }
 
     // ------------------------------------------------------------ the letters' table (relevé 5)
