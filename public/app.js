@@ -179,6 +179,9 @@
         const t13 = l => (l || []).includes('tls1_3');
         const certKind = c => !c ? '' : /rsa/i.test(c.key) ? `RSA ${c.bits}` : `ECDSA ${c.curve || c.bits}`;
         const certOf = c => !c ? '' : `${certKind(c)}, ${c.issuer || '?'}`;
+        // The same authority under two spellings ("DigiCert Inc", "DigiCert, Inc."):
+        // letters and digits only, lowered.
+        const issuerKey = i => (i || '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
         const csp = pg => !!pg && !!(pg.csp || pg.meta_csp);
         const served = e => P(e).page?.code === 200 && e.page?.code === 200;
         const topics = [
@@ -189,7 +192,7 @@
             ['TLS 1.0 ou 1.1', 'rouvert', e => !old(P(e).protocols) && old(e.protocols)],
             ['TLS 1.3', 'ouvert', e => !t13(P(e).protocols) && t13(e.protocols)],
             ['TLS 1.3', 'fermé', e => t13(P(e).protocols) && !t13(e.protocols)],
-            ['de certificat', 'changé', e => P(e).cert && e.cert && (certKind(P(e).cert) !== certKind(e.cert) || P(e).cert.issuer !== e.cert.issuer), e => `${certOf(P(e).cert)} → ${certOf(e.cert)}`],
+            ['de certificat', 'changé', e => P(e).cert && e.cert && (certKind(P(e).cert) !== certKind(e.cert) || issuerKey(P(e).cert.issuer) !== issuerKey(e.cert.issuer)), e => `${certOf(P(e).cert)} → ${certOf(e.cert)}`],
             // HSTS is left out: probe.sh reads it on one HEAD request, and a door
             // that answers a robot with a 403, or one edge with and one without,
             // flips between two runs a day apart (BlaBlaCar, Caisse d'Épargne).

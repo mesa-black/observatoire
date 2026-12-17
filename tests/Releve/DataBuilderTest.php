@@ -62,15 +62,15 @@ final class DataBuilderTest extends TestCase
 
     /**
      * Relevé 4 adds who holds the key of each door (cle.jsonl), per host. The
-     * prototype builds it as a variant (build.sh 2026-10-16 r4) with its draft
+     * prototype builds it as a variant (build.sh 2026-12-17 r4) with its draft
      * meta; the meta aside, same data.
      */
     public function testSameDataAsBuildShForReleve4(): void
     {
-        $js = (string) file_get_contents(__DIR__.'/../fixtures/data-2026-10-16-r4.js');
+        $js = (string) file_get_contents(__DIR__.'/../fixtures/data-2026-12-17-r4.js');
         $expected = json_decode(substr(rtrim($js, ";\n"), \strlen('window.OBSERVATOIRE = ')), false, 512, \JSON_THROW_ON_ERROR);
 
-        $releve = new Releve(4, '2026-10-16', new \DateTimeImmutable(), 'Relevé n° 4', '', \dirname(__DIR__, 2).'/releves/4');
+        $releve = new Releve(4, '2026-12-17', new \DateTimeImmutable(), 'Relevé n° 4', '', \dirname(__DIR__, 2).'/releves/4');
         $built = (new DataBuilder())->build($releve);
         $this->assertSame('cle', $built->meta->focus);
         $expected->meta = $built->meta;
