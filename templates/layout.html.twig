@@ -11,6 +11,7 @@
 {% block head %}{% endblock %}
 </head>
 <body>
+{% if (app.request ? app.request.attributes.get('_route') : null) != 'tester' %}<nav class="wrap outils" aria-label="Outils"><a class="bouton-tester" href="{{ path('tester') }}">Testez votre domaine <span aria-hidden="true">→</span></a></nav>{% endif %}
 <main class="wrap {% block main_class %}court{% endblock %}">
     <p class="sur"><a href="{{ path('home') }}">Observatoire post-quantique</a></p>
     {% block body %}{% endblock %}
@@ -19,7 +20,7 @@
     <p>Un projet BlackMesa. Pas de cookie, pas de traceur, rien qui vienne d'ailleurs sans que vous le demandiez.</p>
     {# No link to the page one is on (the error page renders without a request). #}
     {% set here = app.request ? app.request.attributes.get('_route') : null %}
-    {% set links = {course: 'Comprendre', tester: 'Testez votre domaine', privacy: 'Mentions légales et confidentialité'}|filter((label, route) => route != here) %}
+    {% set links = {course: 'Comprendre', privacy: 'Mentions légales et confidentialité'}|filter((label, route) => route != here) %}
     <p>{% for route, label in links %}{% if not loop.first %} · {% endif %}<a href="{{ path(route) }}">{{ label }}</a>{% endfor %} · <a href="/audit/report.html">Inventaire cryptographique</a> · <a href="https://stellar.mesa.black/?lang=fr" target="_blank" rel="noopener">Stellar, les clés en constellations</a> · <a href="https://facteur.mesa.black/" target="_blank" rel="noopener">Facteur, qui écrit en votre nom</a></p>
     {# The strip from Registre, served from this address (/etat.svg, by the
        cluster's relay): nothing is loaded from elsewhere. #}

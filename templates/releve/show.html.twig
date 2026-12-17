@@ -42,6 +42,8 @@
 </nav>
 {% endif %}
 
+{# One way in from every page: measure your own domain (/tester). #}
+<nav class="wrap outils" aria-label="Outils"><a class="bouton-tester" href="{{ path('tester') }}">Testez votre domaine <span aria-hidden="true">→</span></a></nav>
 <header class="wrap tete">
     <div class="plaque enseigne" role="img" aria-label="Observatoire post-quantique, relevé du mois">
         <span class="haut">Observatoire</span>
@@ -220,7 +222,6 @@ make probe HOST=votre-site.fr</code></pre>
     <p class="signe">Jérôme Nadaud</p>
     <p class="liens">
         <a href="/comprendre">Comprendre</a>
-        <a href="/tester">Testez votre domaine</a>
         <a href="https://github.com/jnadaud" target="_blank" rel="noopener me">GitHub</a>
         <a href="https://github.com/mesa-black" target="_blank" rel="noopener">BlackMesa</a>
         <a href="https://www.linkedin.com/in/jeromenadaud" target="_blank" rel="noopener me">LinkedIn</a>

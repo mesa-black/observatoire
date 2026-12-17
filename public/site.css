@@ -306,3 +306,16 @@ a[href^="https://stellar.mesa.black"]:hover { color: var(--vif); }
     .tester-faits { grid-template-columns: 1fr; gap: .1rem; }
     .tester-faits dd { margin-bottom: .6rem; }
 }
+
+/* The way to /tester, top right of every page but its own: a quiet outlined
+   button, filled on hover. Not on the sharing card. */
+.outils { display: flex; justify-content: flex-end; padding-top: 1rem; }
+/* On a wide screen, up on the line of the relevés' tabs (.serie), not a line
+   of its own under them. */
+@media (min-width: 40rem) {
+    .outils { position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: 0; padding-top: 0; }
+    .outils .bouton-tester { position: absolute; top: 1.2rem; right: 1.5rem; }
+}
+.bouton-tester { padding: .45rem .9rem; font: 500 .85rem var(--sans); color: var(--encre); text-decoration: none; border: 1px solid var(--vif); border-radius: 999px; transition: background .15s, color .15s; }
+.bouton-tester:hover, .bouton-tester:focus-visible { background: var(--vif); color: var(--papier); }
+.carte-mode .outils { display: none; }
