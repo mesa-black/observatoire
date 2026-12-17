@@ -21,6 +21,10 @@
     {% set here = app.request ? app.request.attributes.get('_route') : null %}
     {% set links = {course: 'Comprendre', privacy: 'Mentions légales et confidentialité'}|filter((label, route) => route != here) %}
     <p>{% for route, label in links %}{% if not loop.first %} · {% endif %}<a href="{{ path(route) }}">{{ label }}</a>{% endfor %} · <a href="/audit/report.html">Inventaire cryptographique</a> · <a href="https://stellar.mesa.black/?lang=fr" target="_blank" rel="noopener">Stellar, les clés en constellations</a> · <a href="https://facteur.mesa.black/" target="_blank" rel="noopener">Facteur, qui écrit en votre nom</a></p>
+    {# The strip from Registre, served from this address (/etat.svg, by the
+       cluster's relay): nothing is loaded from elsewhere. #}
+    <p class="etat">Disponibilité de ce site sur 90 jours, mesurée de l'extérieur toutes les cinq minutes et inscrite au <a href="https://registre.mesa.black/" target="_blank" rel="noopener">registre</a> :
+        <a class="etat-bande" href="https://registre.mesa.black/" target="_blank" rel="noopener"><img src="/etat.svg" width="425" height="14" alt="la bande des 90 derniers jours"></a></p>
 </footer>
 </body>
 </html>
