@@ -53,6 +53,10 @@
         "4278d11e": {
             "reason": "MTA-STS stays in testing until the TLS reports show no failure; enforce is planned after 17 December 2026, before the piece of 6 January says so.",
             "until": "2027-01-05"
+        },
+        "38bbf7be": {
+            "reason": "The sonde (devops/sonde) offers TLS 1.0 and 1.1 alone, one handshake each, only to tell /tester's readers whether a site still accepts them, as the relevés do. Nothing is sent over those connections: each closes once the handshake is done. Reviewed again in a year.",
+            "until": "2027-12-17"
         }
     }
 }
