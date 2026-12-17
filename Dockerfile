@@ -26,6 +26,10 @@ WORKDIR /app
 # asks for one. Removed rather than granted back, as for the blog's Caddy.
 # Alpine's own fixes, published after the base image was, come first: the
 # image job refuses an image with a known, fixed vulnerability.
+# The day of the build, from the CI: a new day changes this argument, so the
+# layer below is built again rather than taken from the CI's cache, and a fix
+# Alpine published since the last build is not left out (busybox, 17/12/2026).
+ARG APK_DAY
 # hadolint ignore=DL3018
 RUN apk upgrade --no-cache \
  && apk add --no-cache --virtual .setcap libcap \
