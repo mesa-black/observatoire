@@ -86,6 +86,31 @@
                 </dl>
             {% endif %}
 
+            {% set cd = result.declaration|default(null) %}
+            {% if cd %}
+                <h3>La déclaration cryptographique</h3>
+                {% if cd.resultat == 'valide' %}
+                    <p class="verdict oui"><b>Déclarée et signée.</b> Le site publie ce qu'il protège et jusqu'à quand ; le document est signé en Ed25519 et en ML-DSA-65, et ses clés sont liées au nom par le DNS signé (DNSSEC).</p>
+                {% elseif cd.resultat == 'valide-non-liee' %}
+                    <p class="verdict oui"><b>Déclarée et signée, mais pas liée au nom.</b> Les deux signatures sont bonnes, mais {{ cd.raison }} : rien ne dit que ces clés sont celles du site.</p>
+                {% elseif cd.resultat == 'invalide' %}
+                    <p class="verdict non"><b>Déclaration refusée.</b> {{ cd.raison|capitalize }}.</p>
+                {% else %}
+                    <p class="verdict rien">Aucune déclaration publiée à <code>{{ result.hote }}/.well-known/crypto-declaration.json</code>.</p>
+                {% endif %}
+                {% if cd.resultat in ['valide', 'valide-non-liee'] %}
+                    <dl class="tester-faits">
+                        <dt>Déclarée par</dt>
+                        <dd>{{ cd.par }}, le {{ cd.le|date('d/m/Y') }} ; signée le {{ cd.signee|date('d/m/Y à H:i', 'Europe/Paris') }}</dd>
+                        <dt>Ce qu'elle couvre</dt>
+                        <dd>{{ cd.donnees }} catégorie{{ cd.donnees > 1 ? 's' : '' }} de données, chacune avec sa durée de vie{% if cd.echeances.deprecation is defined %} ; échéances retenues : {{ cd.echeances.deprecation }} (dépréciation), {{ cd.echeances.disallowance|default('?') }} (interdiction){% endif %}</dd>
+                        <dt>Empreinte des clés</dt>
+                        <dd><code>{{ cd.empreinte }}</code></dd>
+                    </dl>
+                {% endif %}
+                <p class="tester-note">Le format est celui de <a href="https://datatracker.ietf.org/doc/draft-nadaud-crypto-declaration/" target="_blank" rel="noopener">draft-nadaud-crypto-declaration</a> ; <a href="https://github.com/mesa-black/sablier" target="_blank" rel="noopener">Sablier</a> l'écrit et le vérifie hors ligne.</p>
+            {% endif %}
+
             <p class="tester-ensuite">Le passage du courrier en post-quantique, entre serveurs (port 25), ne se mesure pas ici. Pour aller plus loin, <a href="{{ path('course') }}">comprendre ce que veulent dire ces mesures</a>, ou en parler avec nous : <a href="https://mesa.black/services/" target="_blank" rel="noopener">BlackMesa</a>.</p>
         </section>
     {% endif %}

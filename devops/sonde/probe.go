@@ -23,12 +23,13 @@ import (
 // Result is what the page shows: the front door (the web host), and how the
 // domain's mail travels. The same measurements as a relevé, for one domain.
 type Result struct {
-	Domain   string   `json:"domaine"`
-	Host     string   `json:"hote"`
-	At       string   `json:"mesure"`
-	Door     Door     `json:"porte"`
-	Mail     Mail     `json:"courrier"`
-	Problems []string `json:"problemes,omitempty"`
+	Domain      string       `json:"domaine"`
+	Host        string       `json:"hote"`
+	At          string       `json:"mesure"`
+	Door        Door         `json:"porte"`
+	Mail        Mail         `json:"courrier"`
+	Declaration *Declaration `json:"declaration,omitempty"`
+	Problems    []string     `json:"problemes,omitempty"`
 }
 
 type Door struct {
@@ -119,6 +120,7 @@ func Probe(ctx context.Context, domain string) Result {
 		for _, h := range []string{domain, "www." + domain} {
 			if d, ok := door(ctx, h, problem); ok {
 				r.Host, r.Door = h, d
+				r.Declaration = declaration(ctx, h)
 				return
 			}
 		}

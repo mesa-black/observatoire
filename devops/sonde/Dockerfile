@@ -6,6 +6,7 @@ FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06
 ARG TARGETOS TARGETARCH
 WORKDIR /src
 COPY go.mod *.go ./
+COPY testdata/ testdata/
 RUN go vet ./... && go test ./...
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w" -o /sonde .
 

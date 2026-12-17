@@ -1,0 +1,48 @@
+{
+    "version": 1,
+    "host": "observatoire.mesa.black",
+    "declared_by": "Jérôme Nadaud",
+    "declared_on": "2026-11-17",
+    "deadlines": {
+        "deprecation": 2030,
+        "disallowance": 2035,
+        "source": "NIST IR 8547"
+    },
+    "default_lifetime_years": 3,
+    "data": [
+        {
+            "name": "acces techniques",
+            "lifetime_years": 0,
+            "scope": [
+                "src/Releve/*"
+            ],
+            "note": "Les liens d'aperçu ne servent que jusqu'à la publication du relevé ; ensuite, tout est public."
+        },
+        {
+            "name": "abonnés à la lettre",
+            "lifetime_years": 3,
+            "scope": [
+                "src/Newsletter/*",
+                "src/Entity/Subscriber.php",
+                "templates/newsletter/*",
+                "templates/email/*"
+            ],
+            "note": "Adresses e-mail des abonnés, et rien d'autre : ni nom, ni adresse IP, ni suivi d'ouverture. Conservées tant que la personne est abonnée ; effacées dès le désabonnement, par le lien de chaque lettre, le bouton du client mail ou un simple e-mail. Les inscriptions jamais confirmées sont purgées au bout de 7 jours. Trois ans, c'est la durée maximale que la CNIL retient pour des données de prospection à compter du dernier contact. Les sauvegardes nocturnes gardent jusqu'à six mois d'historique : une adresse effacée y reste jusqu'à leur rotation."
+        },
+        {
+            "name": "accès administrateur",
+            "lifetime_years": 1,
+            "scope": [
+                "src/Security/*",
+                "config/packages/security.yaml",
+                "src/Entity/Passkey.php",
+                "src/Command/AdminTotpCommand.php"
+            ],
+            "note": "Mot de passe (Argon2), secret TOTP, passkeys et code envoyé par e-mail : de quoi entrer dans l'administration, pas des données à garder secrètes longtemps. Les secrets tournent avec create-secret.sh, et chaque rotation oublie les appareils de confiance ; les passkeys restent sur les appareils de leur titulaire."
+        }
+    ],
+    "keys": {
+        "ed25519": "Ag/9d1zbK2IzxSWLEu80SLFuEhYy04wSUFGxaSwz6pI=",
+        "ml-dsa-65": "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"
+    }
+}

@@ -1,10 +1,12 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"net/http"
 	"net/http/httptest"
 	"net/netip"
+	"os"
 	"strings"
 	"testing"
 )
@@ -81,5 +83,32 @@ func TestHandler(t *testing.T) {
 	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/sonde?domaine=https://www.Example.fr/", nil))
 	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"domaine":"example.fr"`) {
 		t.Fatalf("answer: %d %s", rec.Code, rec.Body.String())
+	}
+}
+
+// The Observatoire's own declaration, as published on 17 December 2026: both
+// signatures hold, and with its DNS record, validated, it is bound.
+func TestDeclaration(t *testing.T) {
+	doc, _ := os.ReadFile("testdata/observatoire.json")
+	sig, _ := os.ReadFile("testdata/observatoire.json.sig")
+	record := "v=cd1; fp=8c5641f1b1932a16c59daabd42b0060c4e8ff697ec668584132ef882b7ade3cf"
+	if d := verifyDeclaration(doc, sig, "observatoire.mesa.black", []string{record}, true); d.Outcome != "valide" || "v=cd1; fp="+d.Fingerprint != record {
+		t.Fatalf("published declaration: %+v", d)
+	}
+	if d := verifyDeclaration(doc, sig, "observatoire.mesa.black", nil, false); d.Outcome != "valide-non-liee" {
+		t.Fatalf("without DNS: %+v", d)
+	}
+	if d := verifyDeclaration(doc, sig, "evil.example", []string{record}, true); d.Outcome != "invalide" {
+		t.Fatalf("another host: %+v", d)
+	}
+	changed := bytes.Replace(doc, []byte("\"default_lifetime_years\": 3"), []byte("\"default_lifetime_years\": 4"), 1)
+	if bytes.Equal(changed, doc) {
+		t.Fatal("the test did not change the document")
+	}
+	if d := verifyDeclaration(changed, sig, "observatoire.mesa.black", []string{record}, true); d.Outcome != "invalide" || !strings.Contains(d.Reason, "Ed25519") {
+		t.Fatalf("a changed document: %+v", d)
+	}
+	if d := verifyDeclaration(doc, sig, "observatoire.mesa.black", []string{"v=cd1; fp=00"}, true); d.Outcome != "invalide" {
+		t.Fatalf("other keys in the signed DNS: %+v", d)
 	}
 }
