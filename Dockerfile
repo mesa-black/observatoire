@@ -12,7 +12,7 @@
 # Postgres client. Nothing is fetched at run time.
 
 # Tag for the reader, digest for the machine (the index, so every architecture).
-FROM docker.io/dunglas/frankenphp:1.14.1-php8.5-alpine@sha256:8870212ca8490c94509d5410f6bd7414298234b515b13d5bf68eb0f09a742414 AS frankenphp_upstream
+FROM docker.io/dunglas/frankenphp:1.14.2-php8.5-alpine@sha256:1bc06e68b544a4b195fc9ca41e5720637861ce44c8d47e2cd760d3f56a7ecb00 AS frankenphp_upstream
 FROM docker.io/library/composer:2.8.12 AS composer_upstream
 
 # ------------------------------------------------------------------ base

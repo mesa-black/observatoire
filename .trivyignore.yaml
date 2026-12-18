@@ -1,18 +1,4 @@
 # Known vulnerabilities the image scan accepts for a while, each with why and
 # until when. Past its date an entry no longer counts and the scan fails again:
 # an exception is a deadline, not a silence.
-vulnerabilities:
-  # FrankenPHP 1.14.1 (the Observatoire's server, usr/local/bin/frankenphp)
-  # is built with golang.org/x/net v0.63.0; the fix is v0.64.0, and no
-  # FrankenPHP release carries it yet (latest 1.14.1, 3 December). Rebuild
-  # the Observatoire on the next FrankenPHP release and drop these lines.
-  - id: CVE-2026-97044
-    paths:
-      - usr/local/bin/frankenphp
-    statement: x/net idna, in FrankenPHP 1.14.1; waiting for its next release
-    expired_at: 2026-12-30
-  - id: CVE-2026-97047
-    paths:
-      - usr/local/bin/frankenphp
-    statement: x/net, a malicious backend; the Observatoire proxies to none. In FrankenPHP 1.14.1; waiting for its next release
-    expired_at: 2026-12-30
+vulnerabilities: []
