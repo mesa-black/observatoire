@@ -280,22 +280,6 @@
         "accepted_until": ""
     },
     {
-        "fingerprint": "7a46197e",
-        "algorithm": "ecdh",
-        "purpose": "confidentiality",
-        "file": "public/app.js",
-        "line": 773,
-        "domain": "",
-        "declared": false,
-        "lifetime_years": 3,
-        "verdict": "watch",
-        "confidence": "high",
-        "inventory": false,
-        "because": "La donnée cesse d'être sensible en 2029, avant la péremption de 2035. Migration à planifier pour le système, pas pour sauver cette donnée.",
-        "references": [],
-        "accepted_until": ""
-    },
-    {
         "fingerprint": "bcc0981c",
         "algorithm": "sha256",
         "purpose": "integrity",
