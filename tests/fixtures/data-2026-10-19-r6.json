@@ -1,4 +1,4 @@
-window.OBSERVATOIRE = {
+{
   "date": "2026-10-19",
   "meta": {
     "number": 6,
@@ -14664,4 +14664,3 @@ window.OBSERVATOIRE = {
     }
   ]
 }
-;

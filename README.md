@@ -16,7 +16,7 @@ still open: [SETUP.md](SETUP.md).
 | Path | What |
 |---|---|
 | `releves/N/` | One relevé: `meta.json` (number, measurement date, publication time in Paris, title, intro) and the prototype's files for that date, verbatim: `DATE.jsonl`, `.self.jsonl`, `.cost.jsonl`, `.self.cost.jsonl`, `.csp.jsonl`, `.self.csp.jsonl`, `.domains.json` (the list snapshot), `.meta.json` (optional, the prototype's own: passed to the page as `meta`) |
-| `src/Releve/DataBuilder.php` | `build.sh`'s jq, in PHP. Same data, key order included: `tests/Releve/DataBuilderTest.php` compares it with the prototype's output for each relevé, copied to `tests/fixtures/` (`data-2026-10-15.js` for relevé 1, `data-2026-11-02.js` for relevé 2, and the drafts') |
+| `src/Releve/DataBuilder.php` | `build.sh`'s jq, in PHP. Same data, key order included: `tests/Releve/DataBuilderTest.php` compares it with the prototype's output for each relevé, its JSON kept in `tests/fixtures/` (`data-2026-10-15.json` for relevé 1, `data-2026-11-02.json` for relevé 2, and the drafts'), as data rather than scripts |
 | `src/Releve/ReleveRepository.php` | Publication gating: a relevé exists for the public once its time (Paris) has come, 404 before |
 | `templates/releve/show.html.twig` | The relevé page. Born from the prototype's `index.html`, edited here since (below) |
 | `public/app.js`, `style.css`, `fonts/` | The relevé page's script, styles and fonts: every figure is computed in the browser from the data block. Edited here (below) |

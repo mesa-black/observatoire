@@ -10,14 +10,13 @@ final class DataBuilderTest extends TestCase
 {
     /**
      * Relevé 1 as the prototype's build.sh made it (observatoire-pq/site/
-     * data-2026-10-15.js, copied to tests/fixtures): the PHP port must give
+     * data-2026-10-15.js, its JSON kept in tests/fixtures/data-2026-10-15.json): the PHP port must give
      * the same data, key order included, from the files in releves/1.
      */
     public function testSameDataAsBuildShForReleve1(): void
     {
-        $js = (string) file_get_contents(__DIR__.'/../fixtures/data-2026-10-15.js');
-        $this->assertStringStartsWith('window.OBSERVATOIRE = ', $js);
-        $expected = json_decode(substr(rtrim($js, ";\n"), \strlen('window.OBSERVATOIRE = ')), false, 512, \JSON_THROW_ON_ERROR);
+        $js = (string) file_get_contents(__DIR__.'/../fixtures/data-2026-10-15.json');
+        $expected = json_decode($js, false, 512, \JSON_THROW_ON_ERROR);
 
         $releve = new Releve(1, '2026-10-15', new \DateTimeImmutable(), 'Relevé n° 1', '', \dirname(__DIR__, 2).'/releves/1');
         $built = (new DataBuilder())->build($releve);
@@ -30,8 +29,8 @@ final class DataBuilderTest extends TestCase
     /** Relevé 2 adds the AI group, ai.sh, hf.sh and mail.sh: same parity. */
     public function testSameDataAsBuildShForReleve2(): void
     {
-        $js = (string) file_get_contents(__DIR__.'/../fixtures/data-2026-11-02.js');
-        $expected = json_decode(substr(rtrim($js, ";\n"), \strlen('window.OBSERVATOIRE = ')), false, 512, \JSON_THROW_ON_ERROR);
+        $js = (string) file_get_contents(__DIR__.'/../fixtures/data-2026-11-02.json');
+        $expected = json_decode($js, false, 512, \JSON_THROW_ON_ERROR);
 
         $releve = new Releve(2, '2026-11-02', new \DateTimeImmutable(), 'Relevé n° 2', '', \dirname(__DIR__, 2).'/releves/2');
         $built = (new DataBuilder())->build($releve);
@@ -46,8 +45,8 @@ final class DataBuilderTest extends TestCase
      */
     public function testSameDataAsBuildShForReleve3(): void
     {
-        $js = (string) file_get_contents(__DIR__.'/../fixtures/data-2026-12-08-r3.js');
-        $expected = json_decode(substr(rtrim($js, ";\n"), \strlen('window.OBSERVATOIRE = ')), false, 512, \JSON_THROW_ON_ERROR);
+        $js = (string) file_get_contents(__DIR__.'/../fixtures/data-2026-12-08-r3.json');
+        $expected = json_decode($js, false, 512, \JSON_THROW_ON_ERROR);
 
         $releve = new Releve(3, '2026-12-08', new \DateTimeImmutable(), 'Relevé n° 3', '', \dirname(__DIR__, 2).'/releves/3');
         $built = (new DataBuilder())->build($releve);
@@ -67,8 +66,8 @@ final class DataBuilderTest extends TestCase
      */
     public function testSameDataAsBuildShForReleve4(): void
     {
-        $js = (string) file_get_contents(__DIR__.'/../fixtures/data-2026-12-17-r4.js');
-        $expected = json_decode(substr(rtrim($js, ";\n"), \strlen('window.OBSERVATOIRE = ')), false, 512, \JSON_THROW_ON_ERROR);
+        $js = (string) file_get_contents(__DIR__.'/../fixtures/data-2026-12-17-r4.json');
+        $expected = json_decode($js, false, 512, \JSON_THROW_ON_ERROR);
 
         $releve = new Releve(4, '2026-12-17', new \DateTimeImmutable(), 'Relevé n° 4', '', \dirname(__DIR__, 2).'/releves/4');
         $built = (new DataBuilder())->build($releve);
@@ -87,8 +86,8 @@ final class DataBuilderTest extends TestCase
      */
     public function testSameDataAsBuildShForReleve5(): void
     {
-        $js = (string) file_get_contents(__DIR__.'/../fixtures/data-2026-10-19-r5.js');
-        $expected = json_decode(substr(rtrim($js, ";\n"), \strlen('window.OBSERVATOIRE = ')), false, 512, \JSON_THROW_ON_ERROR);
+        $js = (string) file_get_contents(__DIR__.'/../fixtures/data-2026-10-19-r5.json');
+        $expected = json_decode($js, false, 512, \JSON_THROW_ON_ERROR);
 
         $releve = new Releve(5, '2026-10-19', new \DateTimeImmutable(), 'Relevé n° 5', '', \dirname(__DIR__, 2).'/releves/5');
         $built = (new DataBuilder())->build($releve);
@@ -107,8 +106,8 @@ final class DataBuilderTest extends TestCase
      */
     public function testSameDataAsBuildShForReleve6(): void
     {
-        $js = (string) file_get_contents(__DIR__.'/../fixtures/data-2026-10-19-r6.js');
-        $expected = json_decode(substr(rtrim($js, ";\n"), \strlen('window.OBSERVATOIRE = ')), false, 512, \JSON_THROW_ON_ERROR);
+        $js = (string) file_get_contents(__DIR__.'/../fixtures/data-2026-10-19-r6.json');
+        $expected = json_decode($js, false, 512, \JSON_THROW_ON_ERROR);
 
         $releve = new Releve(6, '2026-10-19', new \DateTimeImmutable(), 'Relevé n° 6', '', \dirname(__DIR__, 2).'/releves/6');
         $built = (new DataBuilder())->build($releve);
